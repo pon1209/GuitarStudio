@@ -1,3 +1,7 @@
+## Guitar Studio 10.1
+
+Cambios: continuidad armónica en la progresión, afinador más ancho y panel de práctica por secciones.
+
 # Guitar Studio 10.0 — Tauri 2 / Spleeter
 
 Proyecto fuente experimental para macOS Intel. No contiene un .app o DMG compilado. La interfaz es nueva; los motores BTC, CREMA, Spleeter, BPM y PDF provienen de 9.22. La inferencia sigue en ONNX Runtime Web (WASM), dentro de la ventana WKWebView; Rust administra archivos, descarga y servicio loopback, no realiza inferencia nativa. No abre Safari ni necesita Node/Python una vez compilado. No incluye modelos; descarga inicial desde las URLs fijadas en Rust, verifica SHA-256 de los modelos. La caché de Tauri es independiente de 9.22.

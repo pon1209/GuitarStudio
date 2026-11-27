@@ -23,3 +23,6 @@ Abre canción, analiza en profundidad (hasta seis minutos), utiliza los accesos 
 
 ## Estado
 Frontend sujeto a pruebas de sintaxis y visualización en Chromium. La compilación Rust/Tauri, WebKit real, permisos de micrófono, exportación local y la inferencia real quedan pendientes en macOS. Mantener 9.22 como respaldo. La disponibilidad de los modelos depende de sus repositorios originales y sus licencias; revisar antes de distribuir comercialmente.
+
+## 10.2
+Corrección de carga y reproducción independiente; continuidad visual estimada en huecos cortos, sin alterar el PDF ni las detecciones originales. Afinador en ventana modal.

@@ -1,0 +1,15 @@
+import * as ort from './vendor/ort/ort.webgpu.min.mjs';
+ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths=new URL('./vendor/ort/',import.meta.url).href;
+const cfg={executionProviders:['wasm'],graphOptimizationLevel:'all'};
+function peaks(x,threshold=.5,gap=10){const out=[];for(let i=1;i<x.length-1;i++){if(x[i]<threshold||x[i]<x[i-1]||x[i]<=x[i+1])continue;if(out.length&&i-out.at(-1)<gap){if(x[i]>x[out.at(-1)])out[out.length-1]=i;}else out.push(i);}return out;}
+const sigmoid=x=>1/(1+Math.exp(-x));
+async function run(s,x,shapes){let last;for(const shape of shapes){if(shape.reduce((a,b)=>a*b,1)!==x.length)continue;try{return await s.run({[s.inputNames[0]]:new ort.Tensor('float32',x,shape)})}catch(e){last=e;}}throw last||Error('Formato de entrada incompatible');}
+self.onmessage=async({data})=>{let front,model;try{
+const audio=data.audio,frames=Math.ceil(audio.length/441),b=new Float32Array(frames),d=new Float32Array(frames);b.fill(-20);d.fill(-20);
+front=await ort.InferenceSession.create(new URL('./vendor/logmel.onnx',import.meta.url).href,cfg);model=await ort.InferenceSession.create(new URL('./vendor/beat_this_small0.onnx',import.meta.url).href,cfg);
+const bn=model.outputNames.find(n=>/beat/i.test(n)&&!/down/i.test(n)),dn=model.outputNames.find(n=>/down/i.test(n));if(!bn||!dn)throw Error('Salidas rítmicas incompatibles');
+for(let start=0;start<frames;start+=1200){const origin=start-150,pcm=new Float32Array(1500*441),a=Math.max(0,origin*441),z=Math.min(audio.length,(origin+1500)*441);pcm.set(audio.subarray(a,z),a-origin*441);
+const fr=await run(front,pcm,[[pcm.length],[1,pcm.length],[1,1,pcm.length]]),mel=fr[front.outputNames[0]],dim=mel.dims,N=mel.data.length/128;if(!Number.isInteger(N)||N<1200)throw Error('Espectrograma incompatible');const spec=new Float32Array(1500*128),freqFirst=dim.at(-1)!==128&&dim.at(-2)===128;if(!freqFirst&&dim.at(-1)!==128)throw Error('Ejes del espectrograma desconocidos');for(let t=0;t<Math.min(N,1500);t++)for(let f=0;f<128;f++)spec[t*128+f]=mel.data[freqFirst?f*N+t:t*128+f];
+const res=await run(model,spec,[[1,1500,128],[1500,128]]),bb=res[bn].data,dd=res[dn].data;if(bb.length!==1500||dd.length!==1500)throw Error('Longitud rítmica incompatible');for(let j=0;j<Math.min(1200,frames-start);j++){b[start+j]=sigmoid(bb[j+150]);d[start+j]=sigmoid(dd[j+150]);}postMessage({progress:Math.min(100,Math.round((start+1200)/frames*100))});}
+const bi=peaks(b,.5,10),di=peaks(d,.5,15);if(bi.length<4)throw Error('No se detectaron suficientes pulsos');const beats=bi.map(x=>x/50),downbeats=[...new Set(di.map(x=>bi.reduce((best,v,i)=>Math.abs(v-x)<Math.abs(bi[best]-x)?i:best,0)).filter((i,j)=>Math.abs(bi[i]-di[j])<=5))].sort((a,b)=>a-b);const intervals=beats.slice(1).map((v,i)=>v-beats[i]).sort((a,b)=>a-b),tempo=Math.round(60/intervals[Math.floor(intervals.length/2)]);if(!(tempo>=25&&tempo<=300))throw Error('Tempo fuera del intervalo admitido');postMessage({result:{beats,downbeats,tempo}});
+}catch(e){postMessage({error:e.message||String(e)})}finally{await front?.release();await model?.release();}};

@@ -1,12 +1,17 @@
 {
   "name": "guitar-studio-tauri",
-  "version": "11.0.0",
+  "version": "11.3.0",
   "private": true,
   "scripts": {
     "tauri": "tauri",
-    "build:mac-intel": "tauri build --target x86_64-apple-darwin"
+    "build:mac-intel": "npm run prepare:pro && tauri build --target x86_64-apple-darwin",
+    "prepare:pro": "node scripts/prepare-pro.mjs"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "^2.0.0"
+    "@tauri-apps/cli": "^2.0.0",
+    "@spotify/basic-pitch": "1.0.1",
+    "signalsmith-stretch": "1.3.2",
+    "esbuild": "^0.25.0",
+    "onnxruntime-web": "1.22.0"
   }
 }

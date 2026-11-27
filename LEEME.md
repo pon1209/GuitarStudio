@@ -26,3 +26,12 @@ Frontend sujeto a pruebas de sintaxis y visualización en Chromium. La compilaci
 
 ## 10.2
 Corrección de carga y reproducción independiente; continuidad visual estimada en huecos cortos, sin alterar el PDF ni las detecciones originales. Afinador en ventana modal.
+
+## 10.3
+- Barra de sesión compacta, sin etiqueta del motor vocal ni tarjeta de análisis.
+- Zoom de la línea de acordes: de 4 a 32 segundos visibles; los controles + y − acercan y alejan.
+- Capo en diálogo emergente, trastes 0–12, con actualización del diagrama y PDF.
+- Metrónomo con cuatro timbres sintetizados: Clásico, Madera, Suave y Digital.
+- Botón de tema claro/oscuro en la cabecera. La preferencia se conserva en el almacenamiento de la sesión/origen web; el puerto local dinámico puede impedir conservarla entre reinicios.
+- Motores BTC, CREMA y Spleeter, continuidad armónica y exportación sin cambios.
+- Pruebas de interfaz Chromium con WAV sintético y resultados de inferencia simulados; no se ha compilado ni ejecutado en macOS desde este entorno.

@@ -1,0 +1,21 @@
+# Guitar Studio 10.0 — Tauri 2 / Spleeter
+
+Proyecto fuente experimental para macOS Intel. No contiene un .app o DMG compilado. La interfaz es nueva; los motores BTC, CREMA, Spleeter, BPM y PDF provienen de 9.22. La inferencia sigue en ONNX Runtime Web (WASM), dentro de la ventana WKWebView; Rust administra archivos, descarga y servicio loopback, no realiza inferencia nativa. No abre Safari ni necesita Node/Python una vez compilado. No incluye modelos; descarga inicial desde las URLs fijadas en Rust, verifica SHA-256 de los modelos. La caché de Tauri es independiente de 9.22.
+
+## Compilar en Mac sin Homebrew
+1. Instala Xcode Command Line Tools (`xcode-select --install`), Rust desde https://rustup.rs y Node.js LTS desde https://nodejs.org (solo para compilar).
+2. Abre Terminal en esta carpeta y ejecuta:
+```
+rustup target add x86_64-apple-darwin
+npm install
+npm run build:mac-intel
+```
+3. Busca el DMG en `src-tauri/target/x86_64-apple-darwin/release/bundle/dmg/`. Sin certificado Apple Developer, la compilación puede requerir autorización de Gatekeeper según el sistema. No se incluye firma/notarización de distribución.
+
+Alternativa: subir el proyecto completo a un repositorio privado de GitHub, activar Actions, ejecutar manualmente **Build Guitar Studio Intel** y descargar el artefacto si la compilación termina correctamente. No se ha ejecutado este workflow aquí.
+
+## Uso
+Abre canción, analiza en profundidad (hasta seis minutos), utiliza los accesos laterales, ajusta capo y velocidad en el reproductor fijo, activa el afinador o metrónomo en el panel derecho. El PDF y WAV se guardan en Descargas con un sufijo único. No se envía audio por Internet: el servidor interno escucha únicamente 127.0.0.1. Primera descarga de Spleeter: aprox. 79 MB más runtime compartido. La biblioteca muestra acordes de la sesión, no un catálogo persistente. No se añaden letras, seguimiento de progreso ni tonalidad inventada.
+
+## Estado
+Frontend sujeto a pruebas de sintaxis y visualización en Chromium. La compilación Rust/Tauri, WebKit real, permisos de micrófono, exportación local y la inferencia real quedan pendientes en macOS. Mantener 9.22 como respaldo. La disponibilidad de los modelos depende de sus repositorios originales y sus licencias; revisar antes de distribuir comercialmente.

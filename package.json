@@ -1,0 +1,1 @@
+{"name":"guitar-studio-tauri","version":"10.0.0","private":true,"scripts":{"tauri":"tauri","build:mac-intel":"tauri build --target x86_64-apple-darwin"},"devDependencies":{"@tauri-apps/cli":"^2.0.0"}}

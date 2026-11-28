@@ -1,3 +1,30 @@
+# Guitar Studio 11.8 — código fuente para Mac Intel
+
+Proyecto Tauri 2 actualizado a partir del ZIP 11.6 original. No contiene un DMG compilado ni los modelos descargables; el workflow original genera el instalador. Conservar una copia de la 11.6 y sus datos antes de instalar.
+
+## Cambios de 11.8
+- Simple y Detallado comparten el lienzo de acordes. Cursor fijo al 23%; los segmentos vencidos desaparecen y la parte pendiente del acorde actual comienza en el cursor. No se cambian los tiempos armónicos.
+- Detallado: diagramas numerados de acorde actual y próximo, luces de compás y progresión móvil inferior; respeta las posiciones elegidas y la opción de mostrar próximos acordes. Ambos temas.
+- Reproductor único inferior, forma de onda, saltos y controles A–B desplegables. Se eliminan los recuadros redundantes de sección y ubicación.
+- Smart Pulse: diálogo adaptable, controles de mitad/doble tempo, prevención de sobrescritura de un tempo corregido durante el análisis neuronal, y actualización del metrónomo si no se ha ajustado manualmente y no está en marcha. El modelo Beat This! no cambia.
+- Escuchar acorde: diagrama SVG de la posición actual, nombre y capo; captura de cinco segundos con indicador de entrada y comparación de notas Basic Pitch. Se pausa la canción al abrir y se cierra el diálogo de práctica para no apilar ventanas. La cancelación detiene la captura. No es una evaluación en vivo ni de técnica.
+- Chord Studio: grupos de capo 0–12 ordenados de menor a mayor, omite grupos sin resultados, tres sugerencias iniciales por grupo con opción de expandir; todas mantienen el mismo sonido objetivo en modo Todos los trastes. Conserva búsqueda fija, favoritos, filtros y escucha sintetizada.
+- BTC, CREMA, fusión, worker de ritmo, módulos de voz y backend Rust idénticos al original por comparación de bytes. Conserva el identificador de la app.
+
+## Compilación de DMG
+1. Descomprime y coloca el contenido de Guitar_Studio_11_8 en la raíz de tu repositorio GitHub (incluyendo .github).
+2. Actions → Build Guitar Studio Intel → Run workflow.
+3. Al finalizar correctamente, descarga el artefacto Guitar-Studio-Intel y abre el DMG. El workflow prepara las dependencias y modelos; requiere conexión a Internet en compilación. No requiere Python ni Homebrew en el equipo de uso.
+
+## Verificación de esta entrega
+- Sintaxis de JavaScript/MJS y dos suites de pruebas Node: correctas (545 posiciones).
+- Chromium con audio sintético y resultados armónicos inyectados: cursor fijo al cambiar el tiempo, controles A–B, ambas vistas, cambio de tema, mitad/doble BPM, ausencia de desbordamiento del diálogo, SVG de escucha, un solo diálogo, capo ordenado y filtro individual. Sin errores JS durante la prueba.
+- No se compiló un DMG, ni se ejecutó el backend macOS/WKWebView, el micrófono físico o inferencia neuronal real. Las capturas son de la interfaz real con datos de demostración. La precisión del pulso y del reconocimiento requiere probar canciones reales en Mac.
+
+---
+
+## Historial de versiones anteriores
+
 # Guitar Studio 11.2 — proyecto Tauri 2 (Mac Intel)
 
 Actualización incremental de la versión 11.1 adjunta. Conserva la interfaz, el backend, los modelos y la fusión armónica de la versión anterior. No se han sustituido ni modificado los archivos de inferencia BTC/CREMA, el estimador de tempo existente o la continuidad armónica. La nueva lógica se encuentra principalmente en extra-core.js, extra-ui.js y extra.css. Se conserva el identificador de la app y el directorio de datos existente. Mantén un respaldo de 11.1 y de tus datos.

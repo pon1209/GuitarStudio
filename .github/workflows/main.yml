@@ -1,0 +1,22 @@
+name: Build Guitar Studio Intel
+on: [workflow_dispatch]
+jobs:
+  mac:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-apple-darwin
+      - run: node tests/pro.test.cjs
+      - run: node tests/extra.test.cjs
+      - run: npm install
+      - run: npm run build:mac-intel -- --ci
+      - uses: actions/upload-artifact@v4
+        with:
+          if-no-files-found: error
+          name: Guitar-Studio-Intel
+          path: src-tauri/target/x86_64-apple-darwin/release/bundle/dmg/*.dmg

@@ -76,3 +76,5 @@
 #deepControls:not(:has(#deepCancel:not([hidden]),#deepProgress:not([hidden]))){display:none!important}
 #studioPractice .studio-chord-main{margin-bottom:0}
 @media(max-width:540px){#studioMode .analysis-actions{gap:6px}#studioMode .analysis-utility{gap:6px;display:contents}#studioMode .analysis-actions button{padding:7px 10px;min-height:40px;gap:5px;font-size:12px}#studioMode .analysis-actions .analysis-open{min-width:0!important;flex:1 1 auto}#studioMode .analysis-utility button{flex:0 0 auto}#studioMode .analysis-actions button svg{width:16px;height:16px}}
+
+.enhance-button{border-radius:10px;white-space:nowrap}.enhance-button span{display:inline-block}.practice-mini-actions{display:flex;gap:8px;flex-wrap:wrap}.practice-mini-actions button{padding:7px 10px}.pro-dialog#voicingDialog{width:min(520px,90vw)}.voicing-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important}.voicing-grid button{display:block}.voicing-grid .chord-studio-card svg{width:100%;max-width:120px;background:#f6f7f9;border-radius:8px}

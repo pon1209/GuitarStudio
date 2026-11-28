@@ -1,35 +1,16 @@
-# Guitar Studio 11.2 — proyecto Tauri 2 (Mac Intel)
+## Guitar Studio 11.1
 
-Actualización incremental de la versión 11.1 adjunta. Conserva la interfaz, el backend, los modelos y la fusión armónica de la versión anterior. No se han sustituido ni modificado los archivos de inferencia BTC/CREMA, el estimador de tempo existente o la continuidad armónica. La nueva lógica se encuentra principalmente en extra-core.js, extra-ui.js y extra.css. Se conserva el identificador de la app y el directorio de datos existente. Mantén un respaldo de 11.1 y de tus datos.
+Cambios: acorde actual más atractivo en modo oscuro y control de zoom simplificado con iconos.
 
-## Novedades
-- Acordes: buscador por nombre, forma o sonido real; capo fijo 0–12; digitaciones por el mástil validadas por notas reales; filtros, inversiones, tríadas, favoritos, búsqueda inversa, vista previa sintetizada y selección del acorde actual. Los dedos sugeridos son orientativos y deben verificarse físicamente. Se usan trastes relativos al capo y máximo absoluto 22. No incluye Chords-db ni Tonal.js: usa un generador propio, por falta de acceso a npm en el entorno de desarrollo.
-- Capo: recomendación global preexistente y acceso al nuevo buscador de posiciones. No cambia el capo al buscar variantes.
-- Compás: estimación de periodicidad de acentos en los pulsos existentes, no modelo neuronal de compás. Si es incierto se solicita selección manual. Puede confundir metros relacionados (p. ej. 3/4 y 6/8); revisar el primer tiempo. No modifica acordes ni BPM originales. Clic sincronizado aproximado en el menú Audio.
-- Audio: velocidad de 25–150% con preservación de tono del reproductor del sistema, navegación, A–B y repetición de compás. No incorpora Signalsmith Stretch, transposición independiente ni ecualizador en esta entrega.
-- Práctica: repetición progresiva de fragmentos con objetivo de velocidad, estado y recuperación local por canción, ejercicio básico de arpegio generado (no transcripción). No incluye evaluación por micrófono ni Basic Pitch en esta entrega.
-- Sin nuevos servicios, modelos ni instalaciones en tiempo de ejecución; la primera descarga de los modelos ya existentes sigue siendo necesaria cuando no están en caché. La separación de voz existente sigue siendo opcional, no se ejecuta por defecto.
+# Guitar Studio 11.0 Pro — proyecto Tauri 2
 
-## Compilar en GitHub (igual que 11.1)
-1. Descomprime el ZIP y sube el contenido de la carpeta interior a la raíz de tu repositorio, incluyendo `.github` (archivos ocultos). No borres tu respaldo de la versión anterior.
-2. En Actions, ejecuta manualmente **Build Guitar Studio Intel**. El workflow incluye las pruebas Node y `npm run build:mac-intel -- --ci`.
-3. Si termina correctamente, descarga `Guitar-Studio-Intel`, descomprime el artefacto y abre el DMG. No hay DMG compilado dentro de este ZIP.
+Basado en la versión 10.3. Conserva BTC + CREMA, Spleeter y PDF. Funciones nuevas: biblioteca de canciones, copia local del audio, análisis por huella de contenido, preferencias, recuperación de sesión e instrumental, repetición A-B, forma de onda, tempo editable (mitad/doble), estimación de tonalidad, capo sugerido, simplificación visual y posiciones alternativas con digitación orientativa.
 
-Alternativa en tu Mac: con Node, Rust y Xcode Command Line Tools ya instalados, `rustup target add x86_64-apple-darwin`, `npm install`, `npm run build:mac-intel`. La ruta del DMG es `src-tauri/target/x86_64-apple-darwin/release/bundle/dmg/`.
+## Actualización en GitHub
+Subir el contenido de esta carpeta, no la carpeta contenedora, a la raíz del repositorio. Conservar el workflow que ya funciona; opcionalmente agregar `node tests/pro.test.cjs` antes del build. No duplicar workflows. Ejecutar Build Guitar Studio Intel, descargar Artifacts y abrir el DMG.
 
-## Pruebas y límites
-- `node tests/pro.test.cjs` y `node tests/extra.test.cjs`: pruebas de lógica; 545 posiciones verificadas en diferentes acordes y capos.
-- Chromium aislado: apertura y cierre de cuatro ventanas, búsqueda G con capo 2, sin errores JavaScript en esa prueba. No es una prueba del backend Tauri ni de la inferencia real.
-- No se ha compilado macOS/DMG ni probado WebKit, reproducción de canciones reales, seguimiento de bucles o compás con grabaciones reales. Comprueba en tu Mac y conserva 11.1 antes de sustituirla.
+## Datos
+Las canciones guardadas tienen una copia local en el directorio de datos de la aplicación (`practice-v1`), no en Internet. El catálogo permite eliminar copias, no archivos originales. La caché de modelos sigue separada. El PDF conserva la armonía original, no la simplificación visual. El tempo corregido modifica el pulso estimado, no la velocidad. Los nombres de secciones, tonalidad, continuidad y digitación son estimaciones; el capo se evalúa entre 0 y 7. Límite de análisis profundo: 6 minutos.
 
-## 11.3 — Integraciones experimentales
-Proyecto fuente. Antes de Tauri, `npm run prepare:pro` copia las dependencias de Signalsmith Stretch 1.3.2, Basic Pitch 1.0.1 y ONNX Runtime Web 1.22, empaqueta Basic Pitch con esbuild, y descarga y verifica por SHA-256 los dos modelos de ritmo de la conversión small0 de Beat This! (unos 15 MB). Esto requiere Internet durante la compilación, no durante el uso de estas herramientas una vez empaquetadas. Los motores anteriores conservan su procedimiento de instalación original. No instala Python ni Homebrew. Si falla la descarga/compilación, Actions marca error en lugar de producir un instalador incompleto. Los binarios nuevos no están incluidos en este ZIP: no se pudieron descargar desde el entorno de creación.
-
-- Compás → Análisis rítmico avanzado: procesa la canción en un worker independiente, por ventanas con contexto. Marca pulsos y comienzos detectados. Si falla mantiene la estimación previa. El compás sigue siendo una estimación; el denominador no se deduce únicamente de comienzos de compás. No cambia los segmentos ni los modelos de acordes. La nueva cuadrícula es de sesión, no se persiste todavía.
-- Audio → Aplicar audio: procesamiento de tono mediante AudioWorklet de Signalsmith, EQ de una banda. La velocidad continúa usando la función del reproductor nativo con conservación de afinación. La transposición del audio es independiente de los diagramas (estos siguen en el tono original). Restaurar original activa el bypass. No se verificó aún latencia ni el comportamiento de WKWebView.
-- Práctica → Comprobar acorde con micrófono: graba cinco segundos y compara las clases de altura estimadas por Basic Pitch con el acorde actual y el capo. No puntúa ritmo, técnica ni digitación; no es evaluación en vivo. La entrada debe estar aislada. La grabación no sale del dispositivo. Requiere autorización del micrófono.
-- Las herramientas están en las ventanas actuales. No se ha ejecutado inferencia de los nuevos modelos, probado el AudioWorklet ni compilado DMG en macOS. Pruebas locales: sintaxis JavaScript, 545 digitaciones y comparación byte a byte de módulos neuronales existentes. Conservar 11.2 de respaldo.
-
-Fuentes y licencias: https://github.com/CPJKU/beat_this (MIT); conversión https://huggingface.co/nilsbc/beat-this-onnx (MIT), https://github.com/Signalsmith-Audio/signalsmith-stretch (MIT), https://github.com/spotify/basic-pitch-ts (Apache 2.0). Revisar licencias antes de redistribuir. El código de integración es experimental.
-
-La prueba visual de 11.3 en Chromium no pudo completarse porque la política del entorno bloqueó el acceso a localhost y a archivos locales. No se afirma que las nuevas ventanas se hayan probado. Los tests de acordes heredados y la comprobación de sintaxis sí pasaron.
+## Verificación y límites
+Pruebas Node (`node tests/pro.test.cjs`) y de interfaz aislada Chromium con WAV sintético, análisis simulado y almacenamiento simulado. No se ha compilado Rust/macOS ni probado la persistencia de extremo a extremo o inferencia real. El backend continúa con ONNX WASM y archivos JSON; SQLite e inferencia ONNX nativa no están incorporados. No requiere Python para uso normal.

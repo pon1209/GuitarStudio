@@ -1,0 +1,9 @@
+const assert=require('node:assert/strict'), M=require('../frontend/master-14-core.js'), E=require('../frontend/extra-core.js'), C=require('../frontend/tab-core-132.js');
+const a=M.geometry(1,0,4,1000,10),b=M.geometry(2,0,4,1000,10);assert.equal(a.cursor,450);assert.equal(a.width,b.width);assert.equal(a.x-b.x,100);assert.equal(M.geometry(4,0,4,1000,10).fade,0);
+const f=[-1,3,2,0,1,0],g=[3,2,0,0,0,3];assert.equal(M.transition(f,f),0);assert(M.transition(f,g)>0);const opt=M.bestPositions([1,2],()=>[f,g],E);assert.equal(opt.positions.length,2);assert.deepEqual(M.grid(.2,.5,2),[.2,.7,1.2,1.7]);
+const p=C.fresh();p.events=Array.from({length:4},()=>({d:480,notes:[{s:0,f:0}]}));assert.equal(M.rangeForBar(p,1,C).events.length,4);assert(!M.rangeForBar(p,1,C).split);p.events.pop();assert(M.rangeForBar(p,1,C).split);
+assert.equal(M.report([{chord:'G',correct:true},{chord:'G',correct:false}])[0].percent,50);
+global.TabCore132=C;require('../frontend/tab-import-14.js');const q=TabImport14.midi(C.midi(p),'Prueba');assert.equal(q.events.length,3);assert.equal(C.pitch(q.events[0].notes[0]),64);assert(C.valid(q));assert.throws(()=>TabImport14.eventsFromNotes([{m:64,t:0,end:480},{m:60,t:240,end:720}],80,'4/4','test'),/Voces/);
+console.log('14.0: timeline geometry, fingering cost, beat grid, measure ranges, report, MIDI round trip passed');
+
+const finger=C.fresh();finger.events=[{d:480,notes:[{s:5,f:0,h:960},{s:0,f:0}]},{d:480,notes:[{s:0,f:2}]},{d:480,notes:[{s:5,f:3}]}];assert(C.valid(finger));assert.equal(C.noteSchedule(finger).find(n=>n.s===5&&n.t===0).end,960);assert(C.xml(finger).includes('<backup>'));assert(C.xml(finger).includes('<voice>2</voice>'));assert.equal(Buffer.from(C.midi(finger)).subarray(0,4).toString(),'MThd');assert(C.svg(C.layout(finger)[0]).includes('6:2q'));assert(!C.valid({...finger,events:[{d:480,notes:[{s:5,f:0,h:123}]}]}));console.log('Fingerstyle independent note durations verified');

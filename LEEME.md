@@ -205,3 +205,15 @@ Si se actualiza un repositorio copiando los archivos encima de una versión ante
 - Práctica: el audio usa conservación de tono nativa del reproductor, sin reconexiones HQ al pausar ni aplicar patrones. Signalsmith permanece disponible para velocidad alterada fuera de Práctica.
 - Aplicación directa de rasgueos sin diálogo bloqueante; análisis separado de las correcciones guardadas. Preescucha solo cuando la canción está en pausa.
 - Sin cambios en modelos, dependencias ni formatos de proyecto.
+
+## 14.0 — Master Edition
+
+- Las tres vistas de Sesión comparten ancla al 45 %, una escala temporal constante, bloques con duración real, y regla de cambios alineada. Las letras se desplazan con sus bloques; al terminar se retiran. No se recalcula el ancho según el tiempo restante.
+- Smart Capo (Sesión): compara los trastes 0–12, valora dificultad de las formas y transiciones, y aplica solo cuando se elige. La puntuación es orientativa. Digitación inteligente (Práctica/Concentración): abre la tarjeta plegable del Tools Panel; una posición elegida se guarda por intervalo.
+- Compás → Editor visual de pulso: selecciona marcas, corrige el tiempo, fija la fase y regenera la cuadrícula con BPM manual o Tap BPM. Los cambios se guardan sin alterar los acordes. Una edición de pulso impide que una inferencia anterior la sobrescriba.
+- Editar acordes → Editar intervalo: define inicio/final y acorde relativo al capo; permite dividir, insertar una corrección o extender un acorde, escuchar el intervalo y deshacer. No modifica el resultado neuronal base.
+- Práctica → Smart Loop: repite un compás o una sección estimada, con 3/5/10 repeticiones o sin límite. Mi progreso registra segundos en reproducción y evaluaciones orientativas completadas del micrófono; no guarda audio.
+- Tab Studio: CAGED para tríadas mayores, copiar/pegar/duplicar compases completos sin eventos que atraviesen sus límites; importar MIDI de una pista melódica y MusicXML de una parte, con cuantización a semicorcheas. No admite importación multivoz, cambios de tempo/compás ni Guitar Pro. En una nota seleccionada, duración por cuerda permite que el bajo y la melodía tengan duraciones distintas. MIDI y MusicXML representan las duraciones, PDF las anota (no grabado polifónico avanzado). Técnicas acústicas aproximadas; el banco real se prepara en CI como antes.
+- Ayuda integrada actualizada en ES/EN/JA. Sin nuevas dependencias. Se conserva el identificador de aplicación y el formato de proyectos. El informe se guarda dentro de las preferencias.
+
+Validación: `node tests/master14.test.cjs` y los ocho conjuntos anteriores. Pruebas visuales opcionales `tests/ui140_optional.py` y `tests/ui134_optional.py` con Chromium, almacenamiento y audio de demostración. No son pruebas nativas de macOS ni una nueva evaluación de la precisión neuronal o calidad de grabaciones acústicas. Conservar el respaldo anterior antes de instalar. GitHub Actions: Build Guitar Studio Intel. 

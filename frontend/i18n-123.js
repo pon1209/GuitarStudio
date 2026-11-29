@@ -493,6 +493,52 @@ Pulsa una nota para editarla. Usa Añadir al final para continuar.|Select a note
 Repetir composición|Loop composition|作曲データを繰り返す
 ¿Crear una composición nueva con los acordes de la canción? El ritmo se redondea a semicorcheas.|Create a new composition from the song chords? Timing is rounded to sixteenth notes.|曲のコードから新しい作曲データを作成しますか？リズムは16分音符に丸められます。
 Acordes importados como acompañamiento aproximado.|Chords imported as approximate accompaniment.|コードを伴奏の目安として読み込みました。
+Smart Capo|Smart Capo|スマートカポ
+Compara posiciones de toda la canción. Las puntuaciones estiman comodidad, no precisión musical.|Compare positions across the song. Scores estimate ease of playing, not musical accuracy.|曲全体の押さえ方を比較します。スコアは弾きやすさの目安です。
+Evaluando capo|Evaluating capo|カポを評価中
+Dificultad relativa|Relative difficulty|相対難易度
+Sin posición|No fingering|押さえ方なし
+Posiciones disponibles|Fingerings available|押さえ方あり
+Digitación inteligente|Smart fingering|スマート運指
+Editor de pulso|Beat editor|拍エディター
+Selecciona una marca para ajustar su tiempo. Los acordes no cambian.|Select a beat marker to adjust its time. Chords remain unchanged.|拍マーカーを選択して時刻を調整します。コードは変わりません。
+Tiempo (s)|Time (s)|時間 (秒)
+Primer tiempo|Downbeat|小節の先頭拍
+Marcar primer tiempo|Set downbeat|先頭拍を設定
+Regenerar pulso|Regenerate beats|拍を再生成
+Editor visual de pulso|Visual beat editor|ビジュアル拍エディター
+Editar intervalo|Edit time range|区間を編集
+Divide, inserta o une acordes cambiando un intervalo en segundos. La operación admite Deshacer.|Split, insert or merge chords by editing a time range in seconds. Undo is available.|秒単位の区間を編集してコードを分割、挿入、結合します。元に戻せます。
+Inicio (s)|Start (s)|開始 (秒)
+Final (s)|End (s)|終了 (秒)
+Acorde (forma con capo)|Chord (capo shape)|コード (カポ相対)
+Detectado originalmente|Originally detected|元の検出結果
+Dividir aquí|Split here|ここで分割
+Unir con siguiente|Merge with next|次と結合
+Escuchar fragmento|Listen to excerpt|区間を試聴
+Fragmento|Excerpt|区間
+Repeticiones|Repeats|繰り返し回数
+Infinitas|Infinite|無制限
+Repetir|Repeat|繰り返す
+Mi progreso|My progress|練習記録
+Práctica completada|Practice complete|練習完了
+Tiempo de práctica|Practice time|練習時間
+Todavía no hay evaluaciones de micrófono.|No microphone evaluations yet.|マイクによる評価はまだありません。
+Copiar compás|Copy measure|小節をコピー
+Pegar después|Paste after|後に貼り付け
+Duplicar compás|Duplicate measure|小節を複製
+Importar MIDI / MusicXML|Import MIDI / MusicXML|MIDI / MusicXML を読み込む
+Compás copiado|Measure copied|小節をコピーしました
+Usa un compás completo sin eventos que crucen sus límites.|Use a complete measure with no events crossing its boundaries.|境界をまたぐ音符や休符がない完全な小節を選択してください。
+Partitura importada · ritmo redondeado a semicorcheas|Score imported · rhythm rounded to sixteenth notes|楽譜を読み込みました · リズムは16分音符に丸められます
+Voces con duraciones independientes: importación no compatible|Independent voice durations: import not supported|独立した声部の音価は読み込めません
+Selecciona un MIDI con una sola pista melódica|Choose a MIDI with a single melodic track|メロディートラックが1つのMIDIを選択してください
+Usa MusicXML de una sola parte|Use single-part MusicXML|単一パートのMusicXMLを使用してください
+Duración por cuerda|Duration per string|弦ごとの音価
+Duración del evento|Event duration|イベントの音価
+Aplicar duración|Apply duration|音価を適用
+Las notas se apagan al volver a tocar la misma cuerda.|Notes stop when the same string is played again.|同じ弦を再び弾くと音が止まります。
+Regenera el pulso antes de aplicar un BPM distinto.|Regenerate beats before applying a different BPM.|異なるBPMを適用する前に拍を再生成してください。
 `;const dict=new Map(entries.trim().split('\n').map(line=>{const [es,en,ja]=line.split('|');return [es,[en,ja]]}));
 let lang='es';try{const v=localStorage.getItem('studio-language');if(['es','en','ja'].includes(v))lang=v}catch{};
 const dynamic=[[/^Analizando ataques… (\d+)%$/,'Analyzing attacks… $1%','アタックを解析中… $1%'],[/^Patrón aplicado · (\d+) compases$/,'Pattern applied · $1 bars','$1小節にパターンを適用'],

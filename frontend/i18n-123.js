@@ -406,6 +406,64 @@ Deshacer|Undo|元に戻す
 Rehacer|Redo|やり直す
 Continuar última sesión|Resume last session|最後のセッションを再開
 Ajustes de práctica|Practice settings|練習設定
+
+Rasgueos sugeridos|Suggested strumming|おすすめのストローク
+Patrones de acompañamiento, no una transcripción exacta.|Accompaniment patterns, not an exact transcription.|伴奏パターンの提案です。正確な採譜ではありません。
+Aplicar a|Apply to|適用範囲
+Compás actual|Current bar|現在の小節
+Sección actual|Current section|現在のセクション
+Toda la canción|Entire song|曲全体
+Corcheas constantes|Straight eighths|均等な8分音符
+Pop acústico|Acoustic pop|アコースティックポップ
+Balada suave|Soft ballad|穏やかなバラード
+Acentos en contratiempo|Offbeat accents|裏拍アクセント
+Rasgueo con apagado|Muted strumming|ミュートストローク
+Pulso básico|Basic beat|基本ビート
+Vals suave|Soft waltz|穏やかなワルツ
+Balanceo en 6/8|6/8 sway|6/8拍子の揺れ
+Patrón aplicado|Pattern applied|パターンを適用しました
+¿Aplicar el patrón sugerido a varios compases?|Apply the suggested pattern to multiple bars?|提案パターンを複数の小節に適用しますか？
+Crea tus propias tablaturas y partituras. Entrada manual, sin análisis neuronal.|Create your own tabs and scores. Manual input, no neural analysis.|タブ譜と楽譜を作成。手入力で、AI解析は行いません。
+Composiciones|Compositions|作曲データ
+Nuevo|New|新規
+Título de la composición|Composition title|曲名
+Eliminar proyecto|Delete project|プロジェクトを削除
+Duración|Duration|音符の長さ
+Redonda|Whole note|全音符
+Blanca|Half note|2分音符
+Negra|Quarter note|4分音符
+Corchea|Eighth note|8分音符
+Semicorchea|Sixteenth note|16分音符
+Acorde simultáneo|Simultaneous chord|同時に鳴らすコード
+Diapasón|Fretboard|指板
+Pentagrama|Staff|五線譜
+Tablatura|Tablature|タブ譜
+Quitar nota o acorde|Remove note or chord|音符・コードを削除
+Añadir al final|Append at end|末尾に追加
+Técnica|Technique|奏法
+Nombre del acorde|Chord name|コード名
+Aplicar edición|Apply edit|編集を適用
+Partitura y tablatura|Score and tablature|楽譜とタブ譜
+Ambas|Both|両方
+Reproducir composición|Play composition|作曲データを再生
+Exportar proyecto|Export project|プロジェクトを書き出す
+Importar proyecto|Import project|プロジェクトを読み込む
+Sin título|Untitled|無題
+Composición guardada|Composition saved|作曲データを保存しました
+Almacenamiento no disponible|Storage unavailable|ストレージを利用できません
+Límite de biblioteca alcanzado|Library limit reached|ライブラリの上限に達しました
+Nota fuera del alcance de la guitarra|Note outside guitar range|ギターの音域外です
+Añadir nota|Add note|音符を追加
+Posiciones alternativas|Alternative positions|別のポジション
+¿Eliminar esta composición?|Delete this composition?|この作曲データを削除しますか？
+El capo deja algunas notas fuera del diapasón|Capo puts some notes outside the fretboard|カポにより指板の範囲外となる音符があります
+Proyecto incompatible|Incompatible project|互換性のないプロジェクト
+Límite de 1000 eventos|1000-event limit|1000イベントの上限
+Importar acordes de canción|Import song chords|曲のコードを読み込む
+Pulsa una nota para editarla. Usa Añadir al final para continuar.|Select a note to edit it. Use Append at end to continue.|音符を選んで編集します。続けるには末尾に追加を押します。
+Repetir composición|Loop composition|作曲データを繰り返す
+¿Crear una composición nueva con los acordes de la canción? El ritmo se redondea a semicorcheas.|Create a new composition from the song chords? Timing is rounded to sixteenth notes.|曲のコードから新しい作曲データを作成しますか？リズムは16分音符に丸められます。
+Acordes importados como acompañamiento aproximado.|Chords imported as approximate accompaniment.|コードを伴奏の目安として読み込みました。
 `;const dict=new Map(entries.trim().split('\n').map(line=>{const [es,en,ja]=line.split('|');return [es,[en,ja]]}));
 let lang='es';try{const v=localStorage.getItem('studio-language');if(['es','en','ja'].includes(v))lang=v}catch{};
 const dynamic=[

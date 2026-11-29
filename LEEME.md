@@ -1,3 +1,47 @@
+# Guitar Studio 12.3 — Practice & Languages
+
+Basado en 12.2. Cambios de presentación limitados al área de Práctica, el título de Acordes y el menú de Preferencias de la cabecera. El selector de tema está dentro del engranaje de Preferencias. Español por defecto; English y 日本語 disponibles. El idioma se cambia sin reiniciar y se guarda en localStorage cuando el entorno lo permite. Se traducen las principales páginas, controles, diálogos y mensajes habituales (343 entradas de diccionario, más reglas dinámicas). Los nombres de acordes, modelos, datos de proyectos y símbolos musicales siguen siendo independientes del idioma. Algunos mensajes de error técnicos de las dependencias pueden continuar en su idioma original. El contenido de los PDFs exportados no ha sido localizado al japonés; la pantalla de exportación sí. No se añade ninguna dependencia.
+
+Práctica: tarjetas de acorde actual/siguiente, pulsos, flechas de rasgueo más grandes, leyenda y distribución adaptada a ventanas de portátil. El patrón no guardado no se presenta como detectado. Se conserva la edición por compás y la recuperación de ajustes. Se mantiene el Audio HQ automático de 12.2.
+
+**Verificación:** tests Node (digitaciones, armonía, proyectos, formas e idiomas), sintaxis de los JS/MJS, comparación binaria de 14 archivos de motores originales, navegación en Chromium con análisis y backend simulados (ES, EN, JA, cambio de tema, edición de rasgueos, diálogo de escucha, editor PDF). No se comprobó persistencia tras reiniciar la app nativa; tampoco el micrófono, los modelos reales ni la compilación de macOS. Las capturas de prueba usan datos sintéticos y el rasgueo fue editado manualmente. Conservar respaldo del proyecto 12.2 y de la biblioteca.
+
+**Compilar:** descomprimir y subir el contenido de la carpeta Guitar_Studio_12_3, incluida `.github`, a la raíz de tu repositorio. Ejecutar Actions → Build Guitar Studio Intel → Run workflow. Descargar el DMG si la compilación termina correctamente.
+
+## Documentación de 12.2 y anteriores
+
+# Guitar Studio 12.2 — Shapes & Workspace
+
+Versión basada en 12.1 para Mac Intel. Las páginas Acordes, Canciones, Afinador, Editar acordes y Exportar PDF ahora se muestran dentro del área principal. Práctica permanece integrada, con Audio HQ automático y rasgueos editables. El reproductor permanece abajo. Shapes añade círculo de quintas, tipos de acorde, búsqueda, digitaciones, escucha sintetizada, identificación por seis trastes, notas por cuerda y favoritos permanentes. Las alternativas de capo y los acordes de la canción están en pestañas independientes. Los favoritos de Shapes nuevos se guardan en `global/shapes.json` y se incluyen en la exportación/importación de biblioteca `.gstudio`; no incluyen audio. Los archivos de proyecto existentes siguen siendo compatibles. El PDF de acordes en orden usa nombres por defecto; los diagramas siguen siendo opcionales. Los motores BTC, CREMA, Hybrid y Smart Harmony no se alteran. No se incorporan dependencias nuevas.
+
+**Compilar:** subir el contenido del proyecto a GitHub y ejecutar Actions → Build Guitar Studio Intel. El flujo mantiene las dependencias y preparación de la 12.1. Conservar respaldo del ZIP anterior y la biblioteca `.gstudio` antes de actualizar. Pruebas JS y de interfaz Chromium con análisis y backend simulados; pendiente compilación nativa, micrófono y audio real de macOS. Las digitaciones son propuestas algorítmicas, no verificación física de ejecución. Las formas adicionales de Shapes no amplían el vocabulario de los modelos neuronales. Las funciones de escucha reproducen tonos sintetizados, no grabaciones de guitarra.
+
+## Documentación anterior (12.1 y precedentes)
+
+# Guitar Studio 12.1 — Practice Flow & Smart Save
+
+Proyecto fuente para Mac Intel, basado en 12.0. No contiene un DMG compilado. Los archivos BTC, CREMA y HybridCore se mantienen byte a byte.
+
+## Uso
+- Sesión: la letra del acorde activo queda anclada mientras disminuye el bloque y se desvanece al finalizar. Los acordes anteriores no permanecen en pantalla.
+- Práctica: vista integrada en la ventana principal con acorde actual/siguiente, pulso, rasgueos editables por tiempo y contratiempo, apagados y acentos. Los patrones detectados son sugerencias, no transcripción fiable de la dirección. Se guardan por canción; se puede editar cada compás, copiar un patrón a toda la canción o volver a analizar los ataques manualmente. Reproductor inferior único para velocidad, navegación y A–B. Al salir se restaura la velocidad y el bucle de Sesión anteriores, conservando la posición actual.
+- Audio HQ: activación automática de Signalsmith en Práctica o cuando la velocidad difiere del 100%; al volver a Sesión al 100% se usa la ruta directa. Si falla la carga, se conserva la reproducción normal con corrección de tono del sistema. No hay botón HQ. El AudioWorklet y su latencia no se han probado en WKWebView/macOS.
+- Se eliminó la transcripción de arpegios y su exportación MIDI/CSV, TabCNN, su worker, su modelo y su descarga en el script de preparación. Basic Pitch sigue disponible para escuchar acordes; las herramientas de digitaciones del Chord Studio se conservan.
+
+## Biblioteca y proyectos
+- Los análisis y ajustes se guardan de forma automática mediante el almacenamiento nativo local ya existente (`practice-v1`, dentro de Application Support). Se conserva el mismo identificador de la app y no se elimina la biblioteca de 12.0.
+- Nuevas canciones: no se escribe una copia del MP3/WAV. El identificador deriva del contenido (hash SHA-256 por bloques, compatible con versiones anteriores); cambiar el nombre no obliga a analizar otra vez. En la biblioteca se puede abrir el archivo original, eligiéndolo cuando no esté disponible en memoria; se verifica su identidad. Las copias antiguas de audio no se eliminan automáticamente. El audio original debe conservarse aparte; esta versión no guarda un enlace persistente a una ruta arbitraria de macOS.
+- Canciones → Exportar canción / Exportar biblioteca: crea un archivo JSON compacto `.gstudio` en Descargas con resultados, correcciones, voicings, BPM/compás, pulso, capo, vista, volumen, posición, velocidad, bucles y rasgueos. No incluye audio ni modelos. El tamaño depende de la canción. Exportación de biblioteca también guarda preferencias globales. Límite de archivo de intercambio: 64 MB. Se conservan las preferencias existentes si la biblioteca de destino ya contiene proyectos.
+- Importar .gstudio: valida el formato y conserva los proyectos que ya existen para evitar sobrescribir ediciones. Reabre el mismo audio original para recuperar el proyecto sin volver a analizar. En un Mac formateado hay que restaurar tanto los archivos .gstudio como los audios originales.
+- Limpiar caché: elimina solo las pistas instrumentales derivadas (también las antiguas) y la memoria temporal de análisis. No elimina modelos neuronales, proyectos, ajustes ni audios originales. Las pistas ya abiertas en memoria pueden continuar sonando hasta cerrar la canción. Los modelos que no estén instalados todavía necesitan la descarga inicial prevista por la aplicación anterior.
+- Reanalizar canción: acción explícita en Canciones; omite el resultado guardado y la caché temporal. Conserva ediciones y ajustes existentes; revisa las correcciones tras un nuevo análisis. Un fallo no sustituye el archivo guardado por un resultado incompleto. Si el resultado almacenado no es válido, pide reanalizar en vez de hacerlo automáticamente.
+
+## Compilar
+Descomprime y sustituye la raíz del repositorio con el contenido de la carpeta, incluyendo `.github`. Elimina del repositorio los archivos TabCNN de 12.0 si todavía están presentes. Actions → Build Guitar Studio Intel → Run workflow. Descarga el artefacto DMG si finaliza correctamente. Las dependencias se preparan durante la compilación. No se añade Python.
+
+## Verificación
+Pruebas Node de armonía, digitaciones y formato de proyecto. Prueba Chromium aislada con scripts y estilos reales, resultado musical simulado y backend simulado: cambio Sesión/Práctica, restauración de velocidad, edición de patrón y reapertura sin llamar al analizador, exportación de biblioteca, ausencia de escritura de audio duplicado. No se ejecutó Rust/Tauri ni Signalsmith ni inferencia neuronal real. Conservar 12.0 de respaldo hasta comprobar esta versión en el Mac.
+
 # Guitar Studio 12.0 — código fuente experimental para Mac Intel
 
 Incluye el proyecto 11.8 completo y las integraciones nuevas. No contiene un DMG ni las dependencias binarias descargables. Mantén respaldo de 11.8 y de tus datos.

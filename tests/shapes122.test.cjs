@@ -1,0 +1,3 @@
+const assert=require('node:assert/strict'),E=require('../frontend/extra-core.js');
+for(const label of ['Cm7','Gadd9','D/F#','C6/9','C7sus4','A7b9','E5']){const p=E.parse(label);assert(p,label);const rows=E.generate(label);assert(rows.length,label+' no voicings');for(const v of rows){const midi=v.f.flatMap((n,i)=>n<0?[]:[E.tuning[i]+n]);const pcs=midi.map(n=>n%12);assert(p.tones.every(n=>pcs.includes(n)));assert(pcs.every(n=>p.tones.includes(n)));assert.equal(Math.min(...midi)%12,p.b??p.r);assert(v.span<=3);}}
+assert.deepEqual(E.fingering([-1,3,5,3,4,3]).digits,[0,1,3,1,2,1]);console.log('Shapes 12.2: acordes, inversiones, power chord, cejilla y rango verificados');

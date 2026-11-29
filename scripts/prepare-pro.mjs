@@ -14,7 +14,3 @@ for(const [name,hash] of [['beat_this_small0.onnx','53fda6e96afae7f44d898fa5f020
 for(const [url,name] of [[base+'LICENSE','beat-license.txt'],['https://raw.githubusercontent.com/Signalsmith-Audio/signalsmith-stretch/main/LICENSE.txt','stretch-license.txt']]){try{const r=await fetch(url);if(r.ok)await writeFile(dest+'/'+name,await r.text());}catch{}}
 const modelFiles=await readdir(dest+'/pitch-model');if(!modelFiles.includes('model.json'))throw Error('Falta model.json de transcripción');
 console.log('Dependencias de práctica preparadas.');
-const tabBase='https://huggingface.co/cstr/tabcnn-onnx/resolve/c15524a6944febe68129d26c2a89eca455b5499d/';
-for(const [name,hash] of [['tabcnn-gpfx.onnx','8d9ce59157bdab37fb4816d32d7f29f3da0cdbf3c7876707c819af4d1f88e6b7'],['tabcnn-cqt.bin','4e5dfa1f10f76545a30cbfd3224431503dbad943b1def78624632284e6df597a']]){
- const path=dest+'/'+name;let bytes;try{bytes=await readFile(path)}catch{};if(!bytes||createHash('sha256').update(bytes).digest('hex')!==hash){const r=await fetch(tabBase+name,{signal:AbortSignal.timeout(180000)});if(!r.ok)throw Error('Descarga '+name+': '+r.status);bytes=Buffer.from(await r.arrayBuffer());if(createHash('sha256').update(bytes).digest('hex')!==hash)throw Error('SHA256 inválido '+name);await writeFile(path,bytes);}
-}

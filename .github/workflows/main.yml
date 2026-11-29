@@ -13,6 +13,7 @@ jobs:
           targets: x86_64-apple-darwin
       - run: node tests/pro.test.cjs
       - run: node tests/extra.test.cjs
+      - run: node tests/harmony12.test.cjs
       - run: npm install
       - run: npm run build:mac-intel -- --ci
       - uses: actions/upload-artifact@v4

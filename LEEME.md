@@ -145,3 +145,17 @@ La prueba visual de 11.3 en Chromium no pudo completarse porque la política del
 - Se retira el separador de cuatro pistas y sus archivos. Al iniciar se intenta retirar exclusivamente sus antiguos modelos y cachés, no el audio instrumental de Spleeter. El runtime ONNX sigue siendo necesario para los motores existentes.
 - Quitar voz sigue en el reproductor, con panel lateral.
 - Se conserva el identificador de aplicación y la biblioteca existente.
+
+
+## 13.0 — Professional Edition · Gary Castro
+- Sesión conserva Simple y Detallado; Concentración es una tercera vista opcional con acordes actual y siguiente, digitación y pulso.
+- Preferencias: español por defecto para instalaciones nuevas; inglés y japonés; apariencia de sistema, paneles plegables, cuenta regresiva y velocidad progresiva. Se guardan en el almacenamiento nativo, no solo en localStorage (el puerto interno cambia).
+- Edición: Deshacer/Rehacer de correcciones y posiciones de acordes, hasta 60 operaciones por canción durante la sesión; Cmd/Ctrl+Z y Cmd/Ctrl+Shift+Z en el editor. Espacio reproduce/pausa y flechas saltan 5 segundos fuera de controles de texto y diálogos modales.
+- Práctica: opcionalmente cuenta regresiva de un compás antes del inicio manual; el aumento de velocidad se aplica tras N repeticiones A–B completas. Salir restaura ajustes de Sesión.
+- Canciones: Continuar última sesión abre el proyecto más reciente; si el audio original no está disponible, seleccionar el archivo correcto (identificación por contenido). No reanaliza.
+- Guardado automático configurable; desactivarlo omite el guardado diferido, pero se guarda al cambiar canción, cerrar y al respaldar. Guardar sesión permite escribir de inmediato.
+- Respaldo local diario (mientras la aplicación esté abierta): un archivo backup.json con biblioteca .gstudio, sin audio, hasta 64 MB. Preferencias permite crear y exportar el último respaldo. Importar .gstudio desde Canciones para recuperar; no sobrescribe proyectos existentes. Exportar el respaldo a un disco externo antes de formatear.
+- El límite de caché afecta instrumental.wav de derived-v1, no archivos de modelos ni proyectos ni copias heredadas. Se eliminan los instrumentales más antiguos según modificación. El tamaño de ventana se guarda al redimensionar, se recupera con límites de seguridad al iniciar.
+- Optimizaciones: capa de forma de onda precalculada, no redibujar canvas de Sesión oculto, omitir render de práctica/detalle en pestaña oculta, liberar caché de análisis en memoria al cambiar canción, no reescribir análisis recuperado. No se han medido las mejoras de CPU/RAM en Mac.
+- No se modifican archivos de motores BTC, CREMA, Hybrid, Smart Harmony, Beat This!, Basic Pitch o Spleeter. Tampoco se añade ningún plugin ni se reemplaza Signalsmith. El crédito Gary Castro es atribución dentro de la aplicación, no firma criptográfica de Apple.
+- Validado con pruebas de lógica y Chromium con backend simulado y audio de prueba. Falta compilar y verificar backend Rust, almacenamiento, caché, micrófono, Signalsmith y precisión con canciones reales en macOS Intel. Las traducciones de mensajes técnicos de dependencias y PDF japonés siguen siendo limitaciones de la base 12.5.

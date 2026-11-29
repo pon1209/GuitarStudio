@@ -362,6 +362,35 @@ Audio HQ: modo normal|HQ audio: normal mode|高品質音声：通常モード
 Ej. Am, G7, F#maj7|E.g. Am, G7, F#maj7|例：Am、G7、F#maj7
 Procesando audio|Processing audio|音声処理中
 Escribe seis trastes relativos al capo, de grave a agudo. Usa x para silenciar. Ej. 3 2 0 0 0 3|Enter six frets relative to capo, low to high. Use x for muted strings. E.g. 3 2 0 0 0 3|カポを基準に低音弦から6つのフレットを入力します。ミュートはx。例：3 2 0 0 0 3
+Concentración|Focus|集中モード
+Contraer menú lateral|Collapse sidebar|サイドバーを折りたたむ
+Contraer herramientas|Collapse tools|ツールを折りたたむ
+Sistema|System|システム
+Claro|Light|ライト
+Oscuro|Dark|ダーク
+Práctica inteligente|Smart practice|スマート練習
+Cuenta regresiva|Count-in|カウントイン
+Velocidad progresiva|Progressive speed|段階的な速度調整
+Incremento|Increment|増加幅
+Repeticiones por incremento|Repeats per increment|増加ごとの繰り返し回数
+Almacenamiento|Storage|ストレージ
+Guardar automáticamente|Autosave|自動保存
+Límite de caché|Cache limit|キャッシュ上限
+Respaldo automático diario|Daily automatic backup|毎日の自動バックアップ
+Guardar sesión|Save session|セッションを保存
+Crear respaldo local|Create local backup|ローカルバックアップを作成
+Exportar último respaldo|Export latest backup|最新のバックアップをエクスポート
+Sesión guardada|Session saved|セッションを保存しました
+Respaldo local guardado|Local backup saved|ローカルバックアップを保存しました
+Respaldo exportado|Backup exported|バックアップをエクスポートしました
+No hay respaldo disponible|No backup available|バックアップがありません
+No hay proyectos guardados.|No saved projects.|保存されたプロジェクトはありません。
+Desarrollador|Developer|開発者
+Procesamiento local|Local processing|ローカル処理
+Deshacer|Undo|元に戻す
+Rehacer|Redo|やり直す
+Continuar última sesión|Resume last session|最後のセッションを再開
+Ajustes de práctica|Practice settings|練習設定
 `;const dict=new Map(entries.trim().split('\n').map(line=>{const [es,en,ja]=line.split('|');return [es,[en,ja]]}));
 let lang='es';try{const v=localStorage.getItem('studio-language');if(['es','en','ja'].includes(v))lang=v}catch{};
 const dynamic=[

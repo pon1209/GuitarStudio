@@ -17,6 +17,7 @@ jobs:
       - run: node tests/projects121.test.cjs
       - run: node tests/shapes122.test.cjs
       - run: node tests/i18n123.test.cjs
+      - run: node tests/scnet124.test.mjs
       - run: npm install
       - run: npm run build:mac-intel -- --ci
       - uses: actions/upload-artifact@v4

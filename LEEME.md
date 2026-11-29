@@ -1,3 +1,29 @@
+# Guitar Studio 12.0 — código fuente experimental para Mac Intel
+
+Incluye el proyecto 11.8 completo y las integraciones nuevas. No contiene un DMG ni las dependencias binarias descargables. Mantén respaldo de 11.8 y de tus datos.
+
+## Cómo compilar
+1. Descomprime el ZIP y sube el contenido de la carpeta Guitar_Studio_12_0 a la raíz del repositorio GitHub, incluyendo `.github`.
+2. Actions → Build Guitar Studio Intel → Run workflow. El workflow ejecuta los tests, instala dependencias y prepara los modelos antes de compilar Tauri.
+3. Descarga el artefacto `Guitar-Studio-Intel` si la compilación termina correctamente. El DMG se encuentra en el artefacto.
+
+La compilación requiere Internet. No requiere Python/PyTorch para el uso. Los modelos BTC, CREMA y voz mantienen su mecanismo original de descarga en el primer uso, si no están en caché. TabCNN, Beat This!, Basic Pitch y Signalsmith se preparan durante la compilación. No se ha verificado la compilación con acceso real a npm/Hugging Face en este entorno.
+
+## Novedades de 12.0
+- Sin modificar los archivos de inferencia BTC y CREMA ni el algoritmo original de fusión. `Simplificar` usa la progresión de fusión anterior y la simplificación de nombres existente. Sin marcarlo, usa la nueva interpretación detallada. Las canciones con análisis guardado de versiones anteriores se vuelven a analizar la primera vez; se conserva la sesión guardada.
+- Verificación armónica espectral (HPCP/HPSS de implementación propia), estimación de bajo y afinación, comparación de evidencias de CREMA y BTC. Se preservan cambios breves y se añaden heurísticas conservadoras para sus2, sus4 y séptimas. No se garantiza el reconocimiento de todos los acordes complejos; no se amplía el vocabulario original a novenas, oncenas o trecenas.
+- Rasgueos: detección de ataques de la mezcla, cuantización a tiempos/contratiempos y flechas de práctica editables, con seguimiento del tiempo. No es detección fiable de dirección real ni aislamiento de guitarra.
+- Arpegios: TabCNN GuitarProFX ONNX con CQT (fragmentos de hasta 30 s), Basic Pitch alternativo, lista de notas, modificación de cuerda/traste equivalente, eliminación, tablatura dinámica y exportación PDF/MIDI/CSV. Resultados estimados en afinación estándar, sin compensar automáticamente el capo. La inferencia real queda pendiente. No hay reconocimiento garantizado de toda la canción en TabCNN.
+- Audio HQ: procesamiento experimental Signalsmith Stretch WASM/AudioWorklet integrado en el mismo reproductor. Corrige el cambio de tono producido por la velocidad; a 100% utiliza el audio directo. Si el motor falla intenta volver al reproductor normal. Latencia, calidad y compatibilidad WKWebView pendientes de pruebas.
+- Reproductor unificado, Smart Pulse, Chord Studio, ambas vistas, escucha de acordes y modo oscuro de 11.8 conservados.
+
+## Verificación local
+- Pruebas de lógica heredadas (545 digitaciones), pruebas sintéticas de armonía con cambios de 100 ms, FFT y decodificación TabCNN; comprobación de formato PDF/MIDI; sintaxis JS/MJS.
+- Chromium: cambio de interpretación con resultados armónicos inyectados, vista detallada y simple, detección de ataques sobre audio sintético, apertura de diálogos nuevos. No se ejecutaron modelos reales ni audio HQ.
+- No se pudo acceder a npm desde este entorno (EAI_AGAIN); no se verificó la descarga de dependencias, compilación nativa de Rust/Tauri, inferencia ONNX real, micrófono ni precisión en canciones reales. Es un proyecto de prueba, no una versión certificada. Si falla la compilación conserva 11.8 y revisa el registro de Actions.
+
+---
+
 # Guitar Studio 11.8 — código fuente para Mac Intel
 
 Proyecto Tauri 2 actualizado a partir del ZIP 11.6 original. No contiene un DMG compilado ni los modelos descargables; el workflow original genera el instalador. Conservar una copia de la 11.6 y sus datos antes de instalar.

@@ -159,3 +159,15 @@ La prueba visual de 11.3 en Chromium no pudo completarse porque la política del
 - Optimizaciones: capa de forma de onda precalculada, no redibujar canvas de Sesión oculto, omitir render de práctica/detalle en pestaña oculta, liberar caché de análisis en memoria al cambiar canción, no reescribir análisis recuperado. No se han medido las mejoras de CPU/RAM en Mac.
 - No se modifican archivos de motores BTC, CREMA, Hybrid, Smart Harmony, Beat This!, Basic Pitch o Spleeter. Tampoco se añade ningún plugin ni se reemplaza Signalsmith. El crédito Gary Castro es atribución dentro de la aplicación, no firma criptográfica de Apple.
 - Validado con pruebas de lógica y Chromium con backend simulado y audio de prueba. Falta compilar y verificar backend Rust, almacenamiento, caché, micrófono, Signalsmith y precisión con canciones reales en macOS Intel. Las traducciones de mensajes técnicos de dependencias y PDF japonés siguen siendo limitaciones de la base 12.5.
+
+## 13.1 — Refinamiento y ayuda
+
+- Concentración conserva los dos diagramas y los pulsos; la barra azul se reemplaza por miniaturas de los próximos acordes. Pulsarlas desplaza el reproductor al tiempo correspondiente. Simple y Detallado permanecen sin cambios.
+- Acordes: selector local de capo (0–12) y búsqueda por sonido real o forma relativa. No altera el capo de la canción. Los diagramas usan trastes relativos al capo; la escucha y las notas por cuerda representan el sonido real.
+- PDF: tarjetas con editor modal de nombre, sección, exclusión y digitación. El borrador no modifica el proyecto. Los diagramas opcionales en la secuencia respetan las posiciones elegidas; por defecto se exportan nombres.
+- Volumen: ganancia maestra compartida por reproducción normal, instrumental y ruta HQ, con fallback al volumen del elemento de audio cuando Web Audio no se inicializa. El metrónomo sigue siendo independiente.
+- Ayuda: icono de interrogación en la cabecera (también F1), cinco capítulos consultables en el Workspace y manuales PDF locales en español, inglés y japonés. Los PDF se guardan en Descargas mediante el mecanismo de exportación existente.
+- Crédito discreto en Preferencias: Gary Castro. No es una firma digital de Apple.
+
+### Validación 13.1
+`node --test tests/*.test.cjs` y `python tests/ui131_optional.py` (esta última prueba de desarrollo opcional necesita Playwright y Chromium; no son requisitos de la aplicación). Se comprobaron la señal RMS del audio de demostración al 100 %, 25 % y 0 %, el capo, el borrador PDF, la generación de un PDF real, la ayuda, y la navegación. Pruebas de interfaz con almacenamiento y guardado nativo simulados. Los manuales incluyen imágenes de la interfaz española con datos de demostración. No se compiló ni ejecutó la aplicación nativa en macOS; falta validar el comportamiento real de Signalsmith, Spleeter y el volumen en WKWebView. La traducción de los PDF musicales conserva las limitaciones de la versión anterior; los manuales de ayuda sí están traducidos.

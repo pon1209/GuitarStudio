@@ -1,6 +1,21 @@
 (function(root){'use strict';
 // UI strings only. Chord symbols, filenames, analysis and stored data remain unchanged.
 const entries=`
+Próximos acordes|Upcoming chords|次のコード
+Buscar por|Search by|検索方法
+Sonido real|Sounding chord|実際に鳴るコード
+Forma relativa|Relative shape|カポ基準のフォーム
+Trastes relativos al capo.|Frets relative to the capo.|カポから数えたフレットです。
+Editar acorde del PDF|Edit PDF chord|PDFのコードを編集
+Excluir del PDF|Exclude from PDF|PDFから除外
+Excluido|Excluded|除外済み
+Revisa el acorde.|Check the chord.|コード名を確認してください。
+Ayuda de Guitar Studio|Guitar Studio Help|Guitar Studio ヘルプ
+Ayuda|Help|ヘルプ
+Manual de usuario|User guide|ユーザーガイド
+Descargar manual PDF|Save PDF manual|PDFマニュアルを保存
+Manual guardado|Manual saved|マニュアルを保存しました
+
 Editar acorde y posición|Edit chord and fingering|コードと押さえ方を編集
 Posiciones alternativas|Alternative fingerings|別の押さえ方
 Selecciona una digitación para este momento de la canción.|Choose a fingering for this point in the song.|曲のこの箇所で使う押さえ方を選択します。

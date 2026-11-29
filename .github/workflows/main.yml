@@ -18,7 +18,9 @@ jobs:
       - run: node tests/shapes122.test.cjs
       - run: node tests/i18n123.test.cjs
       - run: node tests/tab132.test.cjs
+      - run: node tests/refine133.test.cjs
       - run: npm install
+      - run: command -v ffmpeg || brew install ffmpeg
       - run: npm run build:mac-intel -- --ci
       - uses: actions/upload-artifact@v4
         with:

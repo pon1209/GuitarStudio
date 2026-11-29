@@ -14,3 +14,4 @@ for(const [name,hash] of [['beat_this_small0.onnx','53fda6e96afae7f44d898fa5f020
 for(const [url,name] of [[base+'LICENSE','beat-license.txt'],['https://raw.githubusercontent.com/Signalsmith-Audio/signalsmith-stretch/main/LICENSE.txt','stretch-license.txt']]){try{const r=await fetch(url);if(r.ok)await writeFile(dest+'/'+name,await r.text());}catch{}}
 const modelFiles=await readdir(dest+'/pitch-model');if(!modelFiles.includes('model.json'))throw Error('Falta model.json de transcripción');
 console.log('Dependencias de práctica preparadas.');
+await import('./prepare-guitar.mjs');

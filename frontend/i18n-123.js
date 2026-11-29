@@ -1,6 +1,33 @@
 (function(root){'use strict';
 // UI strings only. Chord symbols, filenames, analysis and stored data remain unchanged.
 const entries=`
+Quiz de notas|Note quiz|音名クイズ
+¡Correcto!|Correct!|正解！
+Intenta otra posición|Try another position|別のポジションを選んでください
+Encuentra la nota|Find the note|音を探してください
+Escuchar patrón|Hear pattern|パターンを試聴
+Nota de referencia|Reference note|基準音
+
+Cambios de acorde|Chord changes|コードの変更
+Cambios de acorde · pulsa para saltar|Chord changes · click to seek|コード変更・クリックして移動
+Estudiar mástil|Study fretboard|指板学習
+Mostrar|Display|表示
+Notas y octavas|Notes and octaves|音名とオクターブ
+Intervalos|Intervals|音程
+Ocultar notas|Hide notes|音名を隠す
+Raíz|Root|ルート
+Escala|Scale|スケール
+Cromática|Chromatic|クロマチック
+Solo raíz|Root only|ルートのみ
+Menor natural|Natural minor|ナチュラルマイナー
+Pentatónica menor|Minor pentatonic|マイナーペンタトニック
+Tríada mayor|Major triad|メジャートライアド
+Nota muerta (X)|Dead note (X)|ミュート音 (X)
+Preparando sonido acústico|Loading acoustic sound|アコースティック音色を準備中
+Sonido acústico no disponible|Acoustic sound unavailable|アコースティック音色を利用できません
+Preparando audio…|Preparing audio…|音声を準備中…
+Análisis cancelado.|Analysis cancelled.|解析をキャンセルしました。
+
 Próximos acordes|Upcoming chords|次のコード
 Buscar por|Search by|検索方法
 Sonido real|Sounding chord|実際に鳴るコード
@@ -466,7 +493,7 @@ Repetir composición|Loop composition|作曲データを繰り返す
 Acordes importados como acompañamiento aproximado.|Chords imported as approximate accompaniment.|コードを伴奏の目安として読み込みました。
 `;const dict=new Map(entries.trim().split('\n').map(line=>{const [es,en,ja]=line.split('|');return [es,[en,ja]]}));
 let lang='es';try{const v=localStorage.getItem('studio-language');if(['es','en','ja'].includes(v))lang=v}catch{};
-const dynamic=[
+const dynamic=[[/^Analizando ataques… (\d+)%$/,'Analyzing attacks… $1%','アタックを解析中… $1%'],[/^Patrón aplicado · (\d+) compases$/,'Pattern applied · $1 bars','$1小節にパターンを適用'],
 [/^(\d+) de (\d+) acordes incluidos$/,'$1 of $2 chords included','$2コード中$1コードを含む'],
 [/^Acorde en (.+) · (.+) · capo (\d+)$/,'Chord at $1 · $2 · capo $3','$1・$2 のコード・カポ $3'],
 [/^Editar acorde (\d+)$/,'Edit chord $1','コード $1 を編集'],[/^Quitar acorde (\d+)$/,'Remove chord $1','コード $1 を削除'],[/^Restaurar acorde (\d+)$/,'Restore chord $1','コード $1 を復元'],[/^Sección que comienza en el acorde (\d+)$/,'Section starting at chord $1','コード $1 から始まるセクション'],

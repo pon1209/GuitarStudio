@@ -1,6 +1,6 @@
 {
   "name": "guitar-studio-tauri",
-  "version": "13.2.0",
+  "version": "13.3.0",
   "private": true,
   "scripts": {
     "tauri": "tauri",

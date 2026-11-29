@@ -1,0 +1,4 @@
+Meta Steel Guitar v1.0.0 — Meta Creative Audio, CC0 1.0 Universal.
+https://github.com/facebookincubator/Meta-open-sound/releases/tag/meta-steel-guitar-v1.0.0
+https://creativecommons.org/publicdomain/zero/1.0/
+Build selects 30 medium-velocity steel-string recordings (five per string), trims to five seconds and encodes mono AAC for local Web Audio playback. No nylon or electric samples. Techniques are DSP approximations, not separately recorded articulations.

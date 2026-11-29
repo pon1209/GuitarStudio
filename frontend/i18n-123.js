@@ -1,6 +1,8 @@
 (function(root){'use strict';
 // UI strings only. Chord symbols, filenames, analysis and stored data remain unchanged.
 const entries=`
+Pausa la canción para escuchar el patrón.|Pause the song to hear the pattern.|曲を一時停止してパターンを試聴してください。
+
 Quiz de notas|Note quiz|音名クイズ
 ¡Correcto!|Correct!|正解！
 Intenta otra posición|Try another position|別のポジションを選んでください

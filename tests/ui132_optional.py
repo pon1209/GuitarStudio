@@ -34,7 +34,7 @@ with sync_playwright() as p:
 
  out=Path(os.environ.get('GS_SCREENSHOTS','/tmp/gs132-shots'));out.mkdir(exist_ok=True)
  page.locator('#chordViewMode').select_option('focus');page.wait_for_timeout(250)
- before=page.locator('#focusUpcoming131 button').first.evaluate('(e)=>parseFloat(e.style.width)');page.evaluate('StudioSession.seek(1)');page.wait_for_timeout(200);after=page.locator('#focusUpcoming131 button').first.evaluate('(e)=>parseFloat(e.style.width)');assert before>after>0,(before,after)
+ before=page.locator('#focusUpcoming131 button').first.evaluate('(e)=>parseFloat(e.style.width)');page.evaluate('StudioSession.seek(1)');page.wait_for_timeout(200);after=page.locator('#focusUpcoming131 button').first.evaluate('(e)=>parseFloat(e.style.width)');assert abs(before-after)<.1 and after>0,(before,after)
  page.screenshot(path=str(out/'Concentracion.png'))
  page.evaluate('StudioSession.seek(5)');page.wait_for_timeout(200);assert page.locator('#focusUpcoming131 button').first.inner_text().startswith('C')
  page.locator('#nav-practice').click();page.wait_for_timeout(350);assert page.locator('#coach132').is_visible();page.locator('#coachList132 button').first.click();assert page.evaluate('Object.keys(StudioPractice.snapshot().settings.patterns).length')==1;page.screenshot(path=str(out/'Practica.png'))

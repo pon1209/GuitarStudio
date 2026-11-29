@@ -1,30 +1,22 @@
 (function(root){'use strict';
 // UI strings only. Chord symbols, filenames, analysis and stored data remain unchanged.
 const entries=`
-Mezclador|Mixer|ミキサー
-Separa voz, batería, bajo y otros instrumentos con SCNet. La guitarra está incluida en otros instrumentos.|Separate vocals, drums, bass and other instruments with SCNet. Guitar is included in other instruments.|SCNetでボーカル、ドラム、ベース、その他の楽器に分離します。ギターはその他の楽器に含まれます。
+Editar acorde y posición|Edit chord and fingering|コードと押さえ方を編集
+Posiciones alternativas|Alternative fingerings|別の押さえ方
+Selecciona una digitación para este momento de la canción.|Choose a fingering for this point in the song.|曲のこの箇所で使う押さえ方を選択します。
+Posición automática|Automatic fingering|自動の押さえ方
+No hay digitaciones para este acorde.|No fingerings available for this chord.|このコードの押さえ方はありません。
+
 Calidad|Quality|品質
 Equilibrada|Balanced|バランス
 Detallada|Detailed|高精度
-Separar 4 pistas|Separate 4 stems|4トラックに分離
 Batería|Drums|ドラム
 Bajo|Bass|ベース
 Otros instrumentos|Other instruments|その他の楽器
 Voz|Vocals|ボーカル
-Solo instrumentos|Instruments only|その他の楽器のみ
-Aplicar mezcla|Apply mix|ミックスを適用
-Exportar mezcla WAV|Export WAV mix|WAVミックスを出力
-El modelo se descarga una vez. Las pistas se guardan en caché temporal; el audio no se sube a Internet.|The model downloads once. Stems are cached temporarily; audio is never uploaded.|モデルは初回のみダウンロードします。分離音源は一時キャッシュに保存され、音声はアップロードされません。
 Silenciar|Mute|ミュート
 Descargar WAV|Download WAV|WAVを保存
-Pistas recuperadas de la caché.|Stems restored from cache.|キャッシュから分離音源を復元しました。
-Pulsa Separar 4 pistas para comenzar.|Select Separate 4 stems to begin.|4トラックに分離を押して開始します。
-Preparando SCNet (primera vez necesita Internet)…|Preparing SCNet (Internet required the first time)…|SCNetを準備中（初回はインターネットが必要）…
-Separando 4 pistas con IA…|Separating 4 stems with AI…|AIで4トラックに分離中…
 Separación terminada.|Separation complete.|分離が完了しました。
-Pistas listas, pero no se pudieron guardar en caché.|Stems ready, but caching failed.|分離は完了しましたが、キャッシュへの保存に失敗しました。
-Preparando mezcla…|Preparing mix…|ミックスを準備中…
-Mezcla aplicada al reproductor.|Mix applied to player.|プレーヤーにミックスを適用しました。
 Límite de separación: 6 minutos.|Separation limit: 6 minutes.|分離できる長さは最大6分です。
 Reproductor ocupado|Player busy|プレーヤーは処理中です
 Preferencias|Preferences|環境設定

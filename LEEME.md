@@ -138,12 +138,10 @@ La prueba visual de 11.3 en Chromium no pudo completarse porque la política del
 - Se preservan los archivos de reconocimiento de acordes, Chord Studio, capo y análisis rítmico. La configuración del proceso de compilación y sus dependencias se conservan; el procesamiento de transposición de Player Pro ya no tiene interfaz activa.
 - Pruebas locales: sintaxis JS, pruebas musicales y 545 digitaciones, interfaz Chromium con audio y análisis de prueba (no inferencia neuronal real). La compilación DMG sigue siendo responsabilidad del workflow de macOS.
 
-## 12.4 — Mezclador y espacios de trabajo
+## 12.5 — Edición visual y biblioteca adaptable
 
-- Canciones, Afinador, Editar acordes y Exportar PDF: páginas no modales dentro del Main Workspace; se mantiene el Tools Panel con afinador y metrónomo. También se conserva para Acordes y Mezclador.
-- El icono de micrófono tachado del reproductor abre Quitar voz (Spleeter) en el Tools Panel, sin modal. Se puede cerrar con el icono o la X.
-- Mezclador: cuatro estimaciones neuronales (batería, bajo, otros instrumentos, voz), niveles, mute, solo, exportación WAV individual y mezcla. Selecciona Aplicar mezcla para escuchar los niveles elegidos en el reproductor único. Original recupera la fuente original. No altera los acordes.
-- SCNet INT8 (12.9 MB) se descarga de Hugging Face al solicitar la separación por primera vez, con verificación SHA-256. Utiliza el runtime WASM existente y no instala Python. No usa la página PixelOkay ni sube el audio. La primera instalación requiere conexión; las siguientes usan los archivos locales verificados.
-- Equilibrada: segmentos de 11 s, solapamiento 50 %. Detallada: 75 %, más operaciones; no se garantiza una mejora perceptible. Límite: seis minutos. La guitarra está dentro de Otros instrumentos, no es una pista individual. El tamaño de las pistas PCM16 estéreo de 44.1 kHz es aproximadamente 42 MB por minuto para las cuatro juntas; pueden limpiarse desde Canciones. La mezcla se normaliza si es necesario para evitar saturación; las cuatro pistas comparten un factor de escala. Los niveles de mezcla se guardan en la sesión, pero no se aplican automáticamente al reabrir el audio.
-- Referencias: https://www.pixelokay.com/audio-tools/audio-stem-separator ; https://huggingface.co/square-zero-labs/scnet ; SCNet por Tong et al. (ICASSP 2024), https://github.com/starrytong/SCNet (MIT). Exportación ONNX: audiojs / square-zero-labs, MIT. Implementación independiente basada en la descripción pública del grafo. No se copió el código del sitio PixelOkay. 
-- Verificación: pruebas musicales originales y nueva prueba STFT/iSTFT con espectros sintéticos. Navegación, caché simulada, cambio de fuente y mezcla comprobados en Chromium con audio y datos de prueba. No se pudo ejecutar el modelo real ni compilar el DMG de macOS en este entorno. La calidad, velocidad, memoria y compatibilidad efectiva con ORT 1.22.0 en Mac Intel siguen pendientes. No hay fallback acústico que finja separar instrumentos. Si el modelo falla, Spleeter sigue disponible.
+- Acordes: diseño adaptable al ancho real del Main Workspace, círculo de quintas sin solapamientos.
+- Editar acordes: pulsa una aparición para abrir un diálogo, revisar su SVG, cambiar el nombre y elegir una digitación. La digitación se guarda para ese intervalo y capo; no altera las demás apariciones.
+- Se retira el separador de cuatro pistas y sus archivos. Al iniciar se intenta retirar exclusivamente sus antiguos modelos y cachés, no el audio instrumental de Spleeter. El runtime ONNX sigue siendo necesario para los motores existentes.
+- Quitar voz sigue en el reproductor, con panel lateral.
+- Se conserva el identificador de aplicación y la biblioteca existente.

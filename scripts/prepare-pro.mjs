@@ -1,4 +1,3 @@
-import './cleanup-legacy-help.mjs';
 import {mkdir,cp,readFile,writeFile,readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {build} from 'esbuild';

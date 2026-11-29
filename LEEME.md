@@ -195,7 +195,3 @@ Ejecutar `node --test tests/*.test.cjs` y, opcionalmente, `python tests/ui132_op
 - Ayuda integrada en español, inglés y japonés. Se eliminaron los tres PDF del manual y su botón de descarga; se mantiene la exportación de PDFs musicales.
 - El ZIP se verificó con `node tests/*.test.cjs` ejecutado individualmente y `python tests/ui133_optional.py` (Chromium, datos de demostración, almacenamiento simulado, Worker ejecutado desde Blob de la fuente y muestras de audio sintéticas de prueba). Las grabaciones reales, la compilación macOS Intel y WKWebView no se han probado aquí. No se han medido velocidad ni consumo de memoria en el Mac.
 - Para compilar localmente: instala ffmpeg antes de `npm run build:mac-intel`. Para GitHub Actions: sube el proyecto completo y ejecuta **Build Guitar Studio Intel**, que instala ffmpeg automáticamente si hace falta.
-
-
-## Corrección de compilación 13.3 (manuales antiguos)
-Si se actualiza un repositorio copiando los archivos encima de una versión anterior, los PDF retirados pueden seguir presentes. La compilación limpia exclusivamente `frontend/help/manual-es.pdf`, `manual-en.pdf` y `manual-ja.pdf` antes de las pruebas y al preparar los recursos. Para eliminarlos también del historial activo del repositorio, ejecutar `git rm -f --ignore-unmatch frontend/help/manual-es.pdf frontend/help/manual-en.pdf frontend/help/manual-ja.pdf` y confirmar el cambio. La ayuda integrada y la exportación de PDF musicales no se modifican.

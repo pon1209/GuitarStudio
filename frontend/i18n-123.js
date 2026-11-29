@@ -1,6 +1,26 @@
 (function(root){'use strict';
 // UI strings only. Chord symbols, filenames, analysis and stored data remain unchanged.
 const entries=`
+Herramientas de tablatura|Tab tools|タブ譜ツール
+Duraciones|Durations|音価
+Técnicas de guitarra|Guitar techniques|ギターテクニック
+Composición acústica|Acoustic composition|アコースティック作曲
+Notas y acordes|Notes and chords|音符とコード
+Mezclador|Mixer|ミキサー
+Restablecer niveles|Reset levels|音量をリセット
+Componer|Compose|作曲
+Practicar|Practice|練習
+Estudio del mástil|Fretboard study|指板学習
+Mostrar diapasón|Show fretboard|指板を表示
+Añadir compás|Add bar|小節を追加
+Vista previa|Preview|プレビュー
+Imprimir / Exportar|Print / Export|印刷・書き出し
+Rasgueo abajo|Downstroke|ダウンストローク
+Rasgueo arriba|Upstroke|アップストローク
+Armónico|Harmonic|ハーモニクス
+Ligadura|Tie|タイ
+Selecciona dos notas compatibles en la misma cuerda.|Select two compatible notes on the same string.|同じ弦の適切な2音を選択してください。
+
 Pausa la canción para escuchar el patrón.|Pause the song to hear the pattern.|曲を一時停止してパターンを試聴してください。
 
 Quiz de notas|Note quiz|音名クイズ

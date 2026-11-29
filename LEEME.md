@@ -206,7 +206,7 @@ Si se actualiza un repositorio copiando los archivos encima de una versión ante
 - Aplicación directa de rasgueos sin diálogo bloqueante; análisis separado de las correcciones guardadas. Preescucha solo cuando la canción está en pausa.
 - Sin cambios en modelos, dependencias ni formatos de proyecto.
 
-## 14.0 — Master Edition
+## 14.1 — Master Edition
 
 - Las tres vistas de Sesión comparten ancla al 45 %, una escala temporal constante, bloques con duración real, y regla de cambios alineada. Las letras se desplazan con sus bloques; al terminar se retiran. No se recalcula el ancho según el tiempo restante.
 - Smart Capo (Sesión): compara los trastes 0–12, valora dificultad de las formas y transiciones, y aplica solo cuando se elige. La puntuación es orientativa. Digitación inteligente (Práctica/Concentración): abre la tarjeta plegable del Tools Panel; una posición elegida se guarda por intervalo.
@@ -217,3 +217,9 @@ Si se actualiza un repositorio copiando los archivos encima de una versión ante
 - Ayuda integrada actualizada en ES/EN/JA. Sin nuevas dependencias. Se conserva el identificador de aplicación y el formato de proyectos. El informe se guarda dentro de las preferencias.
 
 Validación: `node tests/master14.test.cjs` y los ocho conjuntos anteriores. Pruebas visuales opcionales `tests/ui140_optional.py` y `tests/ui134_optional.py` con Chromium, almacenamiento y audio de demostración. No son pruebas nativas de macOS ni una nueva evaluación de la precisión neuronal o calidad de grabaciones acústicas. Conservar el respaldo anterior antes de instalar. GitHub Actions: Build Guitar Studio Intel. 
+
+## 14.1 — Professional Tab Edition
+- Tab Studio: herramientas contextuales en panel derecho, tres modos, diapasón compacto, zoom, técnicas por iconos, añadir compás, vista previa y exportación PDF.
+- Mezclador en el reproductor: volumen canción (mismo control que Vol.), notas/acordes, metrónomo y composición acústica (canales de ganancia independientes). Los tres últimos se conservan en preferencias locales. No es separación de instrumentos.
+- Hammer-on/pull-off/slide se representan entre notas compatibles dentro de una línea de tablatura; las técnicas nuevas usan el motor de notación actual, no alphaTab. Algunas son anotaciones y no articulaciones acústicas fieles. La impresión se realiza desde el PDF exportado.
+- Pendiente: afinaciones alternativas, selección múltiple y arrastre de notas, tresillos/puntillos, digitación PIMA, notación polifónica avanzada y comprobación nativa en macOS. No se han añadido dependencias. Pruebas opcionales de interfaz: `python tests/ui141_optional.py` (Chromium y Playwright, solo desarrollo).

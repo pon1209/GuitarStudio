@@ -11,6 +11,8 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: x86_64-apple-darwin
+      - name: Remove obsolete help PDFs
+        run: node scripts/cleanup-legacy-help.mjs
       - run: node tests/pro.test.cjs
       - run: node tests/extra.test.cjs
       - run: node tests/harmony12.test.cjs

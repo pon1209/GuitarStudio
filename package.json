@@ -1,18 +1,20 @@
 {
   "name": "guitar-studio-tauri",
-  "version": "14.3.0",
+  "version": "14.4.0",
   "private": true,
   "scripts": {
     "tauri": "tauri",
-    "build:mac-intel": "npm run prepare:pro && tauri build --target x86_64-apple-darwin",
-    "prepare:pro": "node scripts/prepare-pro.mjs"
+    "build:mac-intel": "npm run prepare:pdf && npm run prepare:pro && tauri build --target x86_64-apple-darwin",
+    "prepare:pro": "node scripts/prepare-pro.mjs",
+    "prepare:pdf": "node scripts/prepare-pdf.mjs"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.0.0",
     "@spotify/basic-pitch": "1.0.1",
     "signalsmith-stretch": "1.3.2",
     "esbuild": "^0.25.0",
-    "onnxruntime-web": "1.22.0"
+    "onnxruntime-web": "1.22.0",
+    "pdfjs-dist": "4.10.38"
   },
   "author": "Gary Castro"
 }

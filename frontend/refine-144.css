@@ -1,0 +1,15 @@
+/* Only the line mode uses the monochrome, full-height sequence. */
+body.lines142-active .desktop-center{display:flex;flex-direction:column;overflow:hidden;padding-bottom:10px!important}
+body.lines142-active .desktop-center>.session-info,body.lines142-active .desktop-center>#studioMode{flex:none}
+body.lines142-active .desktop-center>.session-lower{display:none!important}
+body.lines142-active .desktop-center>#studioPulse{flex:1;min-height:0!important;display:flex!important;flex-direction:column;overflow:hidden;margin-bottom:0!important}
+body.lines142-active #lines142{flex:1;min-height:0;display:flex;flex-direction:column;--lines-label:40px;gap:5px;margin-bottom:0}
+body.lines142-active #lines142Scroll{flex:1;min-height:0;max-height:none;display:grid;grid-auto-rows:min-content;gap:5px;overflow:auto;scrollbar-gutter:stable}
+body.lines142-active #studioPulse .pulse-caption{display:none!important}
+.lines142-grid{height:42px;border-radius:4px;background:color-mix(in srgb,var(--accent) 11%,var(--panel));}
+#studioPulse .lines142-chord,#studioPulse .lines142-chord.playing{background:color-mix(in srgb,var(--accent) 15%,var(--panel));color:var(--fg);border-radius:2px;box-shadow:none!important;border-right:1px solid var(--line)!important}
+[data-theme=dark] #studioPulse .lines142-chord,[data-theme=dark] #studioPulse .lines142-chord.playing{background:color-mix(in srgb,var(--accent) 18%,var(--panel));color:var(--fg)}
+.lines142-row.active .lines142-grid{outline:0;box-shadow:none}.lines142-beat{border-color:color-mix(in srgb,var(--fg) 15%,transparent)}.lines142-beat.strong{border-color:color-mix(in srgb,var(--fg) 32%,transparent)}
+.lines142-cursor::before{display:none}.lines142-cursor{width:3px;box-shadow:0 0 0 1px var(--panel)}
+#lineChord144[hidden]{display:none!important}#lineChord144{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel)}#lineChord144 summary{cursor:pointer;font-weight:650;font-size:13px}#lineChord144 #studioCurrent{padding:5px 0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;min-width:0;min-height:0!important}#lineChord144 #studioCurrentView>.studio-head{display:none}#lineChord144 .studio-chord-main{display:grid;grid-template-columns:1fr!important;height:auto!important;gap:5px;margin:0!important}#lineChord144 #studioChordFit{height:43px;width:100%}#lineChord144 #studioChordDiagram{width:100%;max-width:180px;margin:auto}#lineChord144 #studioChordDiagram svg{width:100%;max-height:170px}#lineTools144{margin-left:auto;font-size:12px}
+#sheetPreview144{width:min(630px,90vw);max-height:85vh;overflow:auto;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:20px}#sheetPreview144::backdrop{background:#10182888}#sheetPreview144 .sheet-preview-score{max-height:38vh;overflow:auto}#sheetPreview144 .sheet-preview-score svg{width:100%;height:auto}#sheetPreview144 .sheet-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}

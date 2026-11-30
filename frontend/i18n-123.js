@@ -245,7 +245,7 @@ Mostrar menos|Show less|表示を減らす
 No hay posiciones con estos filtros.|No voicings match these filters.|条件に合う押さえ方がありません。
 Alternativas de capo en orden (0–12)|Capo alternatives in order (0–12)|カポの候補（0〜12順）
 Afinador de guitarra|Guitar tuner|ギターチューナー
-Afinación estándar · La = 440 Hz|Standard tuning · A = 440 Hz|標準チューニング・A = 440 Hz
+Afinación estándar · A = 440 Hz|Standard tuning · A = 440 Hz|標準チューニング・A = 440 Hz
 Afinación estándar E A D G B E. Toca una sola cuerda al aire y ajusta hasta que la aguja esté en el centro.|Standard tuning E A D G B E. Play one open string and tune until the needle is centered.|標準チューニング E A D G B E。開放弦を1本鳴らし、針が中央になるよう調整してください。
 Selecciona una cuerda o usa Auto. Toca una sola cuerda al aire.|Choose a string or Auto. Play one open string.|弦または自動を選択し、開放弦を1本鳴らしてください。
 Toca una cuerda al aire|Play an open string|開放弦を鳴らしてください
@@ -556,6 +556,14 @@ Copiar compás|Copy measure|小節をコピー
 Pegar después|Paste after|後に貼り付け
 Duplicar compás|Duplicate measure|小節を複製
 Importar MIDI / MusicXML|Import MIDI / MusicXML|MIDI / MusicXML を読み込む
+Importar PDF / MIDI / MusicXML|Import PDF / MIDI / MusicXML|PDF / MIDI / MusicXML を読み込む
+Importar partitura PDF|Import PDF score|PDF 楽譜を読み込む
+Acompañamiento de acordes|Chord accompaniment|コード伴奏
+Importar como proyecto nuevo|Import as new project|新規プロジェクトとして読み込む
+Leyendo PDF…|Reading PDF…|PDF を読み込み中…
+Importación cancelada|Import cancelled|読み込みをキャンセルしました
+PDF importado · revisa el ritmo y las técnicas|PDF imported · review rhythm and techniques|PDF 読み込み完了・リズムと奏法を確認
+Mostrar / ocultar herramientas|Show / hide tools|ツールを表示・非表示
 Compás copiado|Measure copied|小節をコピーしました
 Usa un compás completo sin eventos que crucen sus límites.|Use a complete measure with no events crossing its boundaries.|境界をまたぐ音符や休符がない完全な小節を選択してください。
 Partitura importada · ritmo redondeado a semicorcheas|Score imported · rhythm rounded to sixteenth notes|楽譜を読み込みました · リズムは16分音符に丸められます

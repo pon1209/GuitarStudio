@@ -17,6 +17,6 @@ function studyProgressions(segments){
  for(const r of runs){for(let i=0;i<r.length;){let n=choose(r,i);if(!n){n=1;while(n<4&&i+n<r.length&&!choose(r,i+n))n++;}const slice=r.slice(i,i+n),k=key(r,i,n);let pat=byKey.get(k);if(!pat){pat={id:patterns.length+1,chords:slice.map(e=>e.label),occurrences:[]};patterns.push(pat);byKey.set(k,pat);}pat.occurrences.push({t:slice[0].t,end:slice.at(-1).end});order.push(pat.id);i+=n;}}
  return {patterns,order};
 }
-const guitarStrings=[{number:6,midi:40,name:'Mi',note:'E2'},{number:5,midi:45,name:'La',note:'A2'},{number:4,midi:50,name:'Re',note:'D3'},{number:3,midi:55,name:'Sol',note:'G3'},{number:2,midi:59,name:'Si',note:'B3'},{number:1,midi:64,name:'Mi',note:'E4'}];
+const guitarStrings=[{number:6,midi:40,name:'E',note:'E2'},{number:5,midi:45,name:'A',note:'A2'},{number:4,midi:50,name:'D',note:'D3'},{number:3,midi:55,name:'G',note:'G3'},{number:2,midi:59,name:'B',note:'B3'},{number:1,midi:64,name:'E',note:'E4'}];
 function guitarTuning(f,selected=0){if(!Number.isFinite(f)||f<=0)return null;const m=69+12*Math.log2(f/440),target=guitarStrings.find(s=>s.number===Number(selected))||guitarStrings.reduce((a,b)=>Math.abs(m-a.midi)<=Math.abs(m-b.midi)?a:b);const cents=Math.round((m-target.midi)*100);return {target,cents,state:Math.abs(cents)<=5?'in':cents<0?'low':'high',frequency:f};}
 const api={normalize,transpose,display,shape,voicings,diagram,at,fmt,median,buildSections,pitch,studyProgressions,guitarStrings,guitarTuning};if(typeof module==='object')module.exports=api;else root.Practice=api;})(globalThis);

@@ -1,6 +1,17 @@
 (function(root){'use strict';
 // UI strings only. Chord symbols, filenames, analysis and stored data remain unchanged.
 const entries=`
+Alinear al pulso|Align to beat|拍に整列
+Editar acorde|Edit chord|コードを編集
+Eliminar acorde|Remove chord|コードを削除
+Se conserva el intervalo original.|The original time range is preserved.|元の時間範囲を維持します。
+Agregar acordes|Add chords|コードを追加
+Escribe los acordes|Enter chords|コードを入力
+Duración por acorde|Duration per chord|コードの長さ
+Un compás|One measure|1小節
+Agregar al final|Append to end|末尾に追加
+Separa acordes con espacios. Usa una barra para separar compases; los acordes de cada compás se reparten por igual.|Separate chords with spaces; use barlines to divide measures.|スペースでコードを区切り、小節線で小節を区切ります。
+
 Líneas|Lines|ライン
 Pulsos por línea|Beats per line|1行あたりの拍数
 Auto|Auto|自動
@@ -516,7 +527,6 @@ Posiciones alternativas|Alternative positions|別のポジション
 El capo deja algunas notas fuera del diapasón|Capo puts some notes outside the fretboard|カポにより指板の範囲外となる音符があります
 Proyecto incompatible|Incompatible project|互換性のないプロジェクト
 Límite de 1000 eventos|1000-event limit|1000イベントの上限
-Importar acordes de canción|Import song chords|曲のコードを読み込む
 Pulsa una nota para editarla. Usa Añadir al final para continuar.|Select a note to edit it. Use Append at end to continue.|音符を選んで編集します。続けるには末尾に追加を押します。
 Repetir composición|Loop composition|作曲データを繰り返す
 ¿Crear una composición nueva con los acordes de la canción? El ritmo se redondea a semicorcheas.|Create a new composition from the song chords? Timing is rounded to sixteenth notes.|曲のコードから新しい作曲データを作成しますか？リズムは16分音符に丸められます。
@@ -556,13 +566,9 @@ Copiar compás|Copy measure|小節をコピー
 Pegar después|Paste after|後に貼り付け
 Duplicar compás|Duplicate measure|小節を複製
 Importar MIDI / MusicXML|Import MIDI / MusicXML|MIDI / MusicXML を読み込む
-Importar PDF / MIDI / MusicXML|Import PDF / MIDI / MusicXML|PDF / MIDI / MusicXML を読み込む
-Importar partitura PDF|Import PDF score|PDF 楽譜を読み込む
 Acompañamiento de acordes|Chord accompaniment|コード伴奏
 Importar como proyecto nuevo|Import as new project|新規プロジェクトとして読み込む
-Leyendo PDF…|Reading PDF…|PDF を読み込み中…
 Importación cancelada|Import cancelled|読み込みをキャンセルしました
-PDF importado · revisa el ritmo y las técnicas|PDF imported · review rhythm and techniques|PDF 読み込み完了・リズムと奏法を確認
 Mostrar / ocultar herramientas|Show / hide tools|ツールを表示・非表示
 Compás copiado|Measure copied|小節をコピーしました
 Usa un compás completo sin eventos que crucen sus límites.|Use a complete measure with no events crossing its boundaries.|境界をまたぐ音符や休符がない完全な小節を選択してください。

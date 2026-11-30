@@ -23,6 +23,8 @@ jobs:
       - run: node tests/refine133.test.cjs
       - run: node tests/master14.test.cjs
       - run: node tests/tab141.test.cjs
+      - run: node tests/lines142.test.cjs
+      - run: node tests/lines143.test.cjs
       - run: npm install
       - run: command -v ffmpeg || brew install ffmpeg
       - run: npm run build:mac-intel -- --ci

@@ -223,3 +223,16 @@ Validación: `node tests/master14.test.cjs` y los ocho conjuntos anteriores. Pru
 - Mezclador en el reproductor: volumen canción (mismo control que Vol.), notas/acordes, metrónomo y composición acústica (canales de ganancia independientes). Los tres últimos se conservan en preferencias locales. No es separación de instrumentos.
 - Hammer-on/pull-off/slide se representan entre notas compatibles dentro de una línea de tablatura; las técnicas nuevas usan el motor de notación actual, no alphaTab. Algunas son anotaciones y no articulaciones acústicas fieles. La impresión se realiza desde el PDF exportado.
 - Pendiente: afinaciones alternativas, selección múltiple y arrastre de notas, tresillos/puntillos, digitación PIMA, notación polifónica avanzada y comprobación nativa en macOS. No se han añadido dependencias. Pruebas opcionales de interfaz: `python tests/ui141_optional.py` (Chromium y Playwright, solo desarrollo).
+
+## 14.2 — Lines Edition
+- Sesión → Líneas: ocho tiempos musicales por fila, con los colores originales de los acordes y marcas de compás. Las duraciones se representan según la cuadrícula de pulsos detectados/corregidos; un acorde que cruza una fila continúa en la siguiente.
+- El cursor azul avanza solamente por la fila activa, siguiendo el reloj de audio; al cambiar de fila se desplaza automáticamente la lista si es necesario. Pulsa un bloque para ir al comienzo de ese fragmento. La lista conserva las filas anteriores.
+- En esta vista el ancho representa siempre ocho tiempos, por eso se ocultan los controles de zoom horizontal y de próximos acordes; siguen disponibles en las otras tres vistas.
+- Se conservan capo, correcciones, diagrama actual, posiciones personalizadas y selección de vista por proyecto. Ayuda integrada en tres idiomas. Sin nuevas dependencias.
+- Prueba: `node tests/lines142.test.cjs`. Prueba de interfaz opcional: `python tests/ui142_optional.py` (Playwright y Chromium; almacenamiento simulado). No sustituye la prueba nativa de macOS.
+
+## 14.3 — Líneas adaptables y teclado de Tab Studio
+
+- En Líneas: selecciona Auto, 8, 12, 16 o 24 pulsos por fila. Auto mide el ancho musical disponible (sin el margen de numeración), no el tamaño de pantalla; el ajuste se recuerda localmente. Al cambiar el número de pulsos, se recalcula la distribución, no el análisis ni la posición de audio.
+- En Tab Studio / Componer: ← selecciona el evento anterior y → el siguiente; después del último, → deja la posición de inserción al final. Los campos de texto y selectores mantienen sus teclas normales. Las flechas en Tab Studio no desplazan el reproductor de canciones.
+- Las pruebas opcionales de navegador requieren Playwright/Chromium, no son dependencias de la aplicación.

@@ -1,6 +1,14 @@
 (function(root){'use strict';
 // UI strings only. Chord symbols, filenames, analysis and stored data remain unchanged.
 const entries=`
+Líneas|Lines|ライン
+Pulsos por línea|Beats per line|1行あたりの拍数
+Auto|Auto|自動
+Nueva nota al final|New note at end|末尾に新しい音符
+← → Seleccionar nota anterior o siguiente. Al final, añade una nota nueva.|← → Select previous or next note. At the end, add a new note.|← → 前後の音符を選択。末尾で新しい音符を追加。
+8 tiempos por línea|8 beats per line|1行8拍
+Pulso estimado|Estimated beat grid|推定拍グリッド
+Secuencia de acordes por líneas|Chord sequence by lines|行ごとのコード進行
 Herramientas de tablatura|Tab tools|タブ譜ツール
 Duraciones|Durations|音価
 Técnicas de guitarra|Guitar techniques|ギターテクニック
@@ -561,7 +569,7 @@ Las notas se apagan al volver a tocar la misma cuerda.|Notes stop when the same 
 Regenera el pulso antes de aplicar un BPM distinto.|Regenerate beats before applying a different BPM.|異なるBPMを適用する前に拍を再生成してください。
 `;const dict=new Map(entries.trim().split('\n').map(line=>{const [es,en,ja]=line.split('|');return [es,[en,ja]]}));
 let lang='es';try{const v=localStorage.getItem('studio-language');if(['es','en','ja'].includes(v))lang=v}catch{};
-const dynamic=[[/^Analizando ataques… (\d+)%$/,'Analyzing attacks… $1%','アタックを解析中… $1%'],[/^Patrón aplicado · (\d+) compases$/,'Pattern applied · $1 bars','$1小節にパターンを適用'],
+const dynamic=[[/^Nota (\d+) \/ (\d+)$/,'Note $1 / $2','音符 $1 / $2'],[/^Analizando ataques… (\d+)%$/,'Analyzing attacks… $1%','アタックを解析中… $1%'],[/^Patrón aplicado · (\d+) compases$/,'Pattern applied · $1 bars','$1小節にパターンを適用'],
 [/^(\d+) de (\d+) acordes incluidos$/,'$1 of $2 chords included','$2コード中$1コードを含む'],
 [/^Acorde en (.+) · (.+) · capo (\d+)$/,'Chord at $1 · $2 · capo $3','$1・$2 のコード・カポ $3'],
 [/^Editar acorde (\d+)$/,'Edit chord $1','コード $1 を編集'],[/^Quitar acorde (\d+)$/,'Remove chord $1','コード $1 を削除'],[/^Restaurar acorde (\d+)$/,'Restore chord $1','コード $1 を復元'],[/^Sección que comienza en el acorde (\d+)$/,'Section starting at chord $1','コード $1 から始まるセクション'],

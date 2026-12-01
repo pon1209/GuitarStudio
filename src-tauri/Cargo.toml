@@ -1,6 +1,6 @@
 [package]
 name = "guitar-studio"
-version = "15.0.0"
+version = "15.2.0"
 edition = "2021"
 authors = ["Gary Castro"]
 [build-dependencies]
@@ -17,3 +17,5 @@ mime_guess = "2"
 dirs = "6"
 percent-encoding = "2"
 uuid = { version = "1", features = ["v4"] }
+
+tempfile = "3"

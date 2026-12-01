@@ -1,6 +1,6 @@
 {
   "name": "guitar-studio-tauri",
-  "version": "15.0.0",
+  "version": "15.2.0",
   "private": true,
   "scripts": {
     "tauri": "tauri",
@@ -12,7 +12,8 @@
     "@spotify/basic-pitch": "1.0.1",
     "signalsmith-stretch": "1.3.2",
     "esbuild": "^0.25.0",
-    "onnxruntime-web": "1.22.0"
+    "onnxruntime-web": "1.22.0",
+    "onnxruntime-node": "1.22.0"
   },
   "author": "Gary Castro"
 }

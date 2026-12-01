@@ -1,4 +1,4 @@
-name: Build Guitar Studio Intel
+name: Build Guitar Studio Intel 15.2
 on:
   workflow_dispatch:
   push:
@@ -40,6 +40,11 @@ jobs:
         run: |
           test "$(uname -m)" = x86_64
           test "$(lipo -archs src-tauri/target/x86_64-apple-darwin/release/guitar-studio)" = x86_64
+      - name: Verify packaged native inference
+        run: |
+          R='src-tauri/target/x86_64-apple-darwin/release/bundle/macos/Guitar Studio.app/Contents/Resources/NativeEngine'
+          test -x "$R/node"
+          bash scripts/test-native-engine.sh "$R/node" "$R"
       - uses: actions/upload-artifact@v4
         with:
           if-no-files-found: error

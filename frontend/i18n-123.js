@@ -1,6 +1,12 @@
 (function(root){'use strict';
 // UI strings only. Chord symbols, filenames, analysis and stored data remain unchanged.
 const entries=`
+Acordes y tiempos de un vistazo|Chords and beats at a glance|コードと拍をひと目で
+Diagramas y línea de tiempo|Diagrams and timeline|ダイアグラムとタイムライン
+Acorde actual y siguiente|Current and next chord|現在と次のコード
+Mapa completo de la canción|Full song map|曲全体のマップ
+Menú lateral|Sidebar|サイドバー
+
 Alinear al pulso|Align to beat|拍に整列
 Editar acorde|Edit chord|コードを編集
 Eliminar acorde|Remove chord|コードを削除
@@ -581,6 +587,27 @@ Duración del evento|Event duration|イベントの音価
 Aplicar duración|Apply duration|音価を適用
 Las notas se apagan al volver a tocar la misma cuerda.|Notes stop when the same string is played again.|同じ弦を再び弾くと音が止まります。
 Regenera el pulso antes de aplicar un BPM distinto.|Regenerate beats before applying a different BPM.|異なるBPMを適用する前に拍を再生成してください。
+Pantalla siempre activa|Keep screen awake|画面を常にオン
+Pantalla completa|Fullscreen|フルスクリーン
+Función nativa no disponible|Native feature unavailable|ネイティブ機能を利用できません
+Pantalla activa mientras Guitar Studio esté abierto|Screen stays awake while Guitar Studio is open|Guitar Studioの起動中は画面をオンに保ちます
+Reposo normal restaurado|Normal sleep restored|通常のスリープに戻りました
+Buscar canciones o funciones…|Search songs or commands…|曲や機能を検索…
+Buscar funciones (⌘ K)|Search commands (⌘ K)|機能を検索 (⌘ K)
+Organizar herramientas|Arrange tools|ツールを整理
+Restablecer orden|Reset order|順序をリセット
+Subir|Move up|上へ
+Bajar|Move down|下へ
+Guardar sesión|Save session|セッションを保存
+Eventos seleccionados|Selected events|選択中のイベント
+Shift: rango · ⌘: selección múltiple|Shift: range · ⌘: multiple selection|Shift：範囲 · ⌘：複数選択
+▶ Reproducir desde selección|▶ Play from selection|▶ 選択位置から再生
+Reproducir desde selección|Play from selection|選択位置から再生
+Mover antes|Move earlier|前へ移動
+Mover después|Move later|後へ移動
+Quitar selección|Clear selection|選択を解除
+Historial|History|履歴
+Zoom del diapasón|Fretboard zoom|指板の拡大縮小
 `;const dict=new Map(entries.trim().split('\n').map(line=>{const [es,en,ja]=line.split('|');return [es,[en,ja]]}));
 let lang='es';try{const v=localStorage.getItem('studio-language');if(['es','en','ja'].includes(v))lang=v}catch{};
 const dynamic=[[/^Nota (\d+) \/ (\d+)$/,'Note $1 / $2','音符 $1 / $2'],[/^Analizando ataques… (\d+)%$/,'Analyzing attacks… $1%','アタックを解析中… $1%'],[/^Patrón aplicado · (\d+) compases$/,'Pattern applied · $1 bars','$1小節にパターンを適用'],

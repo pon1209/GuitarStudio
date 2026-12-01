@@ -16,3 +16,5 @@ for(const [url,name] of [[base+'LICENSE','beat-license.txt'],['https://raw.githu
 const modelFiles=await readdir(dest+'/pitch-model');if(!modelFiles.includes('model.json'))throw Error('Falta model.json de transcripción');
 console.log('Dependencias de práctica preparadas.');
 await import('./prepare-guitar.mjs');
+
+await import('./prepare-models.mjs');

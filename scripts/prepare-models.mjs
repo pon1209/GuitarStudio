@@ -10,7 +10,7 @@ await mkdir(dir,{recursive:true});
 const digest=b=>createHash('sha256').update(b).digest('hex');
 for(const [name,url,hash] of rows){
   const path=dir+'/'+name;let b;
-  try{b=await readFile(path);}catch{}
+  try{b=await readFile(path);}catch{if(name==='btc_chords.onnx'||name==='crema_chords.onnx'){try{const previous=await readFile('native-runtime/model/'+name);if(digest(previous)===hash){b=previous;await writeFile(path,b);}}catch{}}}
   if(b&&digest(b)===hash){console.log('Verified '+name);continue;}
   const r=await fetch(url,{signal:AbortSignal.timeout(300000)});
   if(!r.ok)throw Error('Model '+name+': '+r.status);

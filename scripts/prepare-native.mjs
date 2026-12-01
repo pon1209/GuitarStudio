@@ -1,4 +1,4 @@
-import {mkdir,cp,rm,copyFile,chmod,readFile} from 'node:fs/promises';
+import {mkdir,cp,rm,copyFile,chmod,readFile,stat,readdir} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
 const root='native-runtime';
@@ -16,3 +16,26 @@ sign(join(root,'node'));
 execFileSync('/usr/bin/find',[join(root,'node_modules'),'-type','f','(', '-name','*.dylib','-o','-name','*.node',')','-exec','/usr/bin/codesign','--force','--sign','-','{}',';'],{stdio:'inherit'});
 if(execFileSync('/usr/bin/lipo',['-archs',join(root,'node')],{encoding:'utf8'}).trim()!=='x86_64')throw Error('Node no es Intel');
 execFileSync('/bin/bash',['scripts/test-native-engine.sh',join(root,'node'),root],{stdio:'inherit'});
+
+// Only remove the browser copies after the real, two-model CPU test passes.
+// The HTTP model endpoint reads these same signed application resources.
+let saved=0;
+for(const f of ['btc_chords.onnx','crema_chords.onnx']){
+  const source=join('frontend/vendor/models',f),target=join(root,'model',f);
+  const [a,b]=await Promise.all([readFile(source),readFile(target)]);
+  if(!a.equals(b))throw Error('Duplicated model differs: '+f);
+  saved+=(await stat(source)).size;
+  await rm(source);
+}
+// Source maps and TypeScript declarations are not used at runtime. Keep all licenses.
+async function prune(dir){
+  for(const e of await readdir(dir,{withFileTypes:true})){
+    const p=join(dir,e.name);
+    if(e.isDirectory())await prune(p);
+    else if(e.isFile()&&(/\.map$|\.d\.(ts|mts|cts)$/.test(e.name)))await rm(p);
+  }
+}
+await prune(join(root,'node_modules'));
+// Test the final pruned runtime, not just the staging copy.
+execFileSync('/bin/bash',['scripts/test-native-engine.sh',join(root,'node'),root],{stdio:'inherit'});
+console.log('Removed duplicate chord-model bytes: '+saved);

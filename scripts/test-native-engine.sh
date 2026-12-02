@@ -15,5 +15,6 @@ JS
 import {readFileSync} from 'node:fs';
 const r=JSON.parse(readFileSync(process.argv[2],'utf8'));
 if(r.enginesUsed?.length!==2||!r.harmonyVerified||r.engineWarning||!r.events?.some(e=>e.label!=='N')||!r.detailedEvents?.length||!Number.isFinite(r.duration)||Math.abs(r.duration-8)>.1)throw Error('Smoke test failed: '+JSON.stringify(r).slice(0,2000));
+for(const list of [r.events,r.detailedEvents])if(!list.every((e,i)=>Number.isFinite(e.t)&&e.t>=0&&e.t<r.duration&&(!i||e.t>list[i-1].t)))throw Error('Invalid chord timeline');
 console.log('Both real ONNX models and acoustic verification passed:',r.events.map(e=>e.label).join(' '));
 JS

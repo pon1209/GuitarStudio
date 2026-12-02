@@ -1,12 +1,9 @@
 import assert from 'node:assert/strict';
-import {fusionFactory} from '../frontend/fusion-160-core.mjs';
-const vocab=["C:maj","G:7","D:sus4","N"],maps=[[0,1,2,3],[0,1,2,3]],N=4;
-const factory=fusionFactory(vocab,maps,N);
-function fixture(seq, bass=0){let logits=[],tags=[],pitch=[],root=[],low=[],ab=[];for(const k of seq){logits.push(...vocab.map((_,i)=>i===k?8:-8));tags.push(...vocab.map((_,i)=>i===k?1:0));const pc=k===0?[0,4,7]:k===1?[7,11,2,5]:k===2?[2,7,9]:[];pitch.push(...Array.from({length:12},(_,i)=>pc.includes(i)?1:0));root.push(...Array.from({length:13},(_,i)=>i===(k===0?0:k===1?7:k===2?2:12)?1:0));low.push(...Array.from({length:13},(_,i)=>i===bass?1:0));ab.push(...Array.from({length:12},(_,i)=>i===bass?1:0));}const frames=seq.length;return [{frames,logits:Float32Array.from(logits)},{frames,tags:Float32Array.from(tags),pitch,root,bass:low},{frames,hop:2048/22050,pitch,bass:ab},frames*2048/22050];}
-for(const [seq,bass,expected] of [[[0,0,1,0,0],0,['C:maj','G:7','C:maj']],[[2,2,2],2,['D:sus4']],[[3,3,0,0,3],0,['N','C:maj','N']]]){
- const r=factory.fuse(...fixture(seq,bass));assert.deepEqual(r.events.map(e=>e.label),expected);
- assert(r.events.every((e,i)=>Number.isFinite(e.t)&&(!i||e.t>r.events[i-1].t)));
-}
-assert.equal(factory.fuse(...fixture([0,0,0,0],4)).detailedEvents[0].label,'C:maj/E');
-const f=fixture([0,0,0,0],4);f[2]=null;assert.equal(factory.fuse(...f).detailedEvents[0].label,'C:maj');
-console.log('Fusion 16 synthetic contracts passed');
+import {fuse} from '../frontend/fusion-160.mjs';
+import {label,CLASSES,HOP,SR} from '../frontend/btc-core.mjs';
+import {LABELS} from '../frontend/crema-core.mjs';
+import P from '../frontend/practice-core.js';
+const hop=HOP/SR;
+function fixture(seq,bass=0){const frames=seq.length,logits=new Float32Array(frames*CLASSES).fill(-8),tags=new Float32Array(frames*CLASSES),pitch=new Float32Array(frames*12),root=new Float32Array(frames*13),low=new Float32Array(frames*13),ab=new Float32Array(frames*12);for(let i=0;i<frames;i++){const l=seq[i],bi=Array.from({length:CLASSES},(_,j)=>P.normalize(label(j))).indexOf(l),ci=LABELS.findIndex(x=>P.normalize(x)===l);logits[i*CLASSES+bi]=8;tags[i*CLASSES+ci]=1;const pc=l==='C:maj'?[0,4,7]:l==='G:7'?[7,11,2,5]:l==='D:sus4'?[2,7,9]:[];for(const x of pc)pitch[i*12+x]=1;root[i*13+(pc[0]??12)]=1;low[i*13+bass]=1;ab[i*12+bass]=1;}return [{duration:frames*hop,frames,logits},{evidence:{frames,tags,pitch,root,bass:low}},{frames,hop,pitch,bass:ab},P];}
+for(const [seq,expected] of [[['C:maj','C:maj','G:7','C:maj'],['C:maj','G:7','C:maj']],[['D:sus4','D:sus4'],['D:sus4']],[['N','C:maj','C:maj','N'],['N','C:maj','N']]]){const r=fuse(...fixture(seq));assert.deepEqual(r.events.map(e=>e.label),expected);assert(r.events.every((e,i)=>Number.isFinite(e.t)&&(!i||e.t>r.events[i-1].t)));}
+const f=fixture(Array(4).fill('C:maj'),4);assert.equal(fuse(...f).detailedEvents[0].label,'C:maj/E');f[2]=null;assert.equal(fuse(...f).detailedEvents[0].label,'C:maj');console.log('Fusion 16: passing chords, suspension, no-chord, inversion, no acoustic data, time passed');

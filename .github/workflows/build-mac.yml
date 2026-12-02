@@ -1,4 +1,4 @@
-name: Build Guitar Studio Intel 15.3 Lite
+name: Build Guitar Studio Intel 16.0 (15.0 base)
 on:
   workflow_dispatch:
   push:
@@ -32,8 +32,9 @@ jobs:
       - run: node tests/lines143.test.cjs
       - run: node tests/refine145.test.cjs
       - run: node tests/workspace150.test.cjs
-      - run: node tests/harmony151.test.cjs
-      - run: node tests/packaging153.test.cjs
+      - run: node tests/lines143.test.cjs
+      - run: node tests/fusion160.test.mjs
+      - run: node tests/packaging160.test.cjs
       - run: npm install
       - run: command -v ffmpeg || brew install ffmpeg
       - run: npm run build:mac-intel -- --ci
@@ -41,13 +42,6 @@ jobs:
         run: |
           test "$(uname -m)" = x86_64
           test "$(lipo -archs src-tauri/target/x86_64-apple-darwin/release/guitar-studio)" = x86_64
-      - name: Verify packaged native inference
-        run: |
-          R='src-tauri/target/x86_64-apple-darwin/release/bundle/macos/Guitar Studio.app/Contents/Resources/NativeEngine'
-          test -x "$R/node"
-          bash scripts/test-native-engine.sh "$R/node" "$R"
-          node scripts/verify-lite-package.mjs "$R"
-          du -sh "$R" "$(dirname "$R")/../MacOS/guitar-studio" src-tauri/target/x86_64-apple-darwin/release/bundle/dmg/*.dmg
       - uses: actions/upload-artifact@v4
         with:
           if-no-files-found: error

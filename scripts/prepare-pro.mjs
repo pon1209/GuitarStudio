@@ -18,5 +18,3 @@ console.log('Dependencias de práctica preparadas.');
 await import('./prepare-guitar.mjs');
 
 await import('./prepare-models.mjs');
-
-await import('./prepare-native.mjs');

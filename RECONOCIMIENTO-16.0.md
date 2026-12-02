@@ -1,0 +1,9 @@
+# Guitar Studio 16.0 — Base original 15.0 Mac Intel
+
+Actualización del ZIP Guitar_Studio_15.0_Codigo_Fuente_Mac_Intel.zip. No se utiliza la versión nativa 15.2/15.3 ni Swift. Se mantienen BTC y CREMA, pesos y núcleos de extracción originales, ONNX Runtime WebAssembly, los cuatro modos, biblioteca, ajustes y Spleeter. No se incorpora Node como dependencia de ejecución ni nuevos modelos.
+
+La fusión compara las distribuciones por fotograma, pondera el margen de cada motor, verifica las notas y la fundamental con CREMA y el espectro existente HPCP/HPSS, y penaliza de forma adaptativa los cambios dudosos. Conserva los cambios breves corroborados, rellena únicamente huecos interiores cortos con evidencia de ambos espectros y exige bajo neuronal y acústico sostenido para inversiones. Si falla la nueva fusión, se conserva el resultado original. El vocabulario no cambia; add9 no es una clase nueva. Beat This! sigue siendo la herramienta de ritmo existente; no se ha sustituido la inferencia por una implementación nativa.
+
+La compilación descarga y verifica los cuatro pesos originales e incluye el runtime existente: no exige descargar modelos la primera vez que se abre el DMG. La interfaz se sirve desde los recursos de Rust como antes y la carcasa de Tauri es mínima para evitar duplicación. La compilación se ejecuta en macOS Intel. El tamaño del DMG puede crecer frente al ZIP 15.0 porque incorpora los modelos que antes se descargaban al usar la app.
+
+Pruebas locales: los tests JavaScript de la base, más contratos sintéticos de fusión (acorde de paso, suspendido, no-acorde, inversión, falta de evidencia acústica, tiempos crecientes) y empaquetado estático. No se ha validado aún la precisión con música real, ni se ha compilado ni ejecutado el DMG en macOS. Reanaliza manualmente para aplicar el nuevo motor a canciones guardadas; no se modifica la biblioteca automáticamente.

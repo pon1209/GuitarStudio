@@ -17,5 +17,3 @@ mime_guess = "2"
 dirs = "6"
 percent-encoding = "2"
 uuid = { version = "1", features = ["v4"] }
-
-tempfile = "3"

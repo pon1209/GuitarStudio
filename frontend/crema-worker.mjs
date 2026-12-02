@@ -13,5 +13,5 @@ self.onmessage=async({data})=>{if(data.type!=='analyze')return;let session,outpu
  input=new ort.Tensor('float32',audio,[1,audio.length]);output=await session.run({audio:input},['chord_tag','chord_pitch','chord_root','chord_bass']);
  const t=output.chord_tag,frames=Math.floor(audio.length/HOP);if(t.dims.join(',')!==`${frames},170`)throw Error('Dimensiones CREMA incompatibles: '+t.dims.join(','));
  progress(94,'CREMA · Organizando acordes y estimando BPM…');
- postMessage({type:'result',events:decodeTags(t.data,frames),...estimateRhythm(audio,44100),evidence:{pitch:output.chord_pitch.data.slice(),root:output.chord_root.data.slice(),bass:output.chord_bass.data.slice(),frames,hop:HOP/44100},key:''});
+ postMessage({type:'result',events:decodeTags(t.data,frames),...estimateRhythm(audio,44100),evidence:{tags:Float32Array.from(t.data),pitch:output.chord_pitch.data.slice(),root:output.chord_root.data.slice(),bass:output.chord_bass.data.slice(),frames,hop:HOP/44100},key:''});
 }catch(e){postMessage({type:'error',message:e.message||String(e)})}finally{if(output)for(const t of Object.values(output))t.dispose?.();input?.dispose?.();await session?.release?.()}};

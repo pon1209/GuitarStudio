@@ -16,7 +16,7 @@ function alignedRows(g,events,snap=true){
  // A restored boundary must not cross its preceding neighbour.
  if(mapped.some((b,i)=>i&&b<=mapped[i-1]))mapped.splice(0,mapped.length,...exact);
  const map=new Map(bounds.map((t,i)=>[t,mapped[i]]));
- const shifted=events.map(e=>({...e,originalStart:e.t,originalEnd:e.end,t:timeAt(g,map.get(Math.max(0,e.t))??beatAt(g,e.t)),end:timeAt(g,map.get(Math.min(g.duration,e.end))??beatAt(g,e.end))}));
+ const shifted=events.map(e=>({...e,originalStart:e.originalStart??e.t,originalEnd:e.originalEnd??e.end,t:timeAt(g,map.get(Math.max(0,e.t))??beatAt(g,e.t)),end:timeAt(g,map.get(Math.min(g.duration,e.end))??beatAt(g,e.end))}));
  return rows(g,shifted);
 }
 const api={PER_ROW,perRow,grid,beatAt,timeAt,position,rows,alignedRows};if(typeof module==='object'&&module.exports)module.exports=api;else root.StudioLinesCore142=api;

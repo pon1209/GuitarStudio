@@ -1,0 +1,17 @@
+{
+  "version": "0.3.0-experimental",
+  "source": "synthetic procedural audio only",
+  "train_sequences": 1400,
+  "validation_sequences": 200,
+  "test_sequences": 240,
+  "epochs": 24,
+  "parameters": 115399,
+  "test": {
+    "chord_accuracy": 0.6998046875,
+    "root_accuracy": 0.8568987612131568,
+    "bass_accuracy": 0.9205467748825288,
+    "boundary_f1": 0.6070826306913997,
+    "frames": 15360
+  },
+  "synthetic_gate": true
+}

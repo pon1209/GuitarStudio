@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {extract,contextualPredict,decode,WINDOW,SAMPLE_RATE} from '../frontend/neural/temporal/core.mjs';
+const audio=new Float32Array(SAMPLE_RATE);
+for(let i=0;i<audio.length;i++)audio[i]=.4*Math.sin(2*Math.PI*440*i/SAMPLE_RATE);
+const input=extract(audio);
+assert.equal(input.features.length,input.n*72);assert.ok(input.features.every(Number.isFinite));
+const expected=await contextualPredict(input,async x=>{assert.equal(x.length,WINDOW*72);const chord=new Float32Array(WINDOW*121),bass=new Float32Array(WINDOW*13),boundary=new Float32Array(WINDOW);for(let i=0;i<WINDOW;i++){chord[i*121+90]=15;bass[i*13+9]=15;}return {chord,bass,boundary};});
+const meta={labels:Array.from({length:121},(_,i)=>i===120?'N':i===90?'A':'other'),qualities:{'':[0,4,7]}};
+const e=decode(input,expected,meta,1);assert.equal(e.length,1);assert.equal(e[0].displayChord,'A');assert.equal(e[0].start,0);assert.equal(e[0].end,1);
+const quiet=extract(new Float32Array(SAMPLE_RATE));const q=decode(quiet,expected,meta,1);assert.equal(q[0].chord,'N');assert.equal(q.length,1);
+const long=extract(new Float32Array(SAMPLE_RATE*8));const p=await contextualPredict(long,async()=>({chord:new Float32Array(WINDOW*121),bass:new Float32Array(WINDOW*13),boundary:new Float32Array(WINDOW)}));assert.ok(p.chord.every(Number.isFinite));assert.equal(p.chord.length,long.n*121);
+assert.deepEqual(decode(extract(new Float32Array(0)),{chord:[],bass:[],boundary:[]},meta,0),[]);
+console.log('GS Neural temporal browser core tests passed');

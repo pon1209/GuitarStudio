@@ -1,4 +1,4 @@
-name: Build Guitar Studio Intel 16.0 (15.0 base)
+name: Build Guitar Studio Intel 16.1
 on:
   workflow_dispatch:
   push:
@@ -35,6 +35,10 @@ jobs:
       - run: node tests/lines143.test.cjs
       - run: node tests/fusion160.test.mjs
       - run: node tests/packaging160.test.cjs
+      - run: node tests/beat161.test.cjs
+      - run: node tests/gs-neural-03.test.mjs
+      - name: Verify independent model blob
+        run: test "$(git hash-object frontend/neural/temporal/gs-neural-03.onnx)" = a20e60a81a1e1eab8f81bebc7975c612d5438abc
       - run: npm install
       - run: command -v ffmpeg || brew install ffmpeg
       - run: npm run build:mac-intel -- --ci

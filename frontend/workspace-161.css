@@ -1,0 +1,25 @@
+body.lines142-active .desktop-center{min-height:0!important;gap:5px!important;padding-top:8px!important}
+body.lines142-active .desktop-center>#studioMode{margin:0!important;padding:0!important;flex:0 0 auto!important;min-height:0!important}
+body.lines142-active .desktop-center>.session-info{margin:0!important;min-height:0!important;flex:0 0 auto!important}
+body.lines142-active .desktop-center>#studioPulse{flex:1 1 0!important;min-height:0!important;margin:0!important;gap:4px!important}
+body.lines142-active #viewHint146,body.lines142-active #pulseStatus{display:none!important}
+body.lines142-active #lines142{flex:1 1 0!important;min-height:0!important}
+body.lines142-active #lines142Scroll{flex:1 1 0!important;max-height:none!important;height:auto!important;min-height:0!important;align-content:start;grid-auto-rows:min-content}
+body.lines142-active #lineChord144{flex:0 0 auto;max-height:190px;overflow:auto;padding:6px 12px;margin:0;background:var(--panel-2)}
+body.lines142-active #lineChord144:not([open]){max-height:36px}
+body.lines142-active #lineChord144 #studioCurrent{display:block!important}
+body.lines142-active #lineChord144 #studioCurrentView{display:block!important}
+body.lines142-active #lineChord144 .studio-chord-main{display:flex!important;justify-content:center;align-items:center;gap:24px!important;min-height:0!important}
+body.lines142-active #lineChord144 #studioChordFit{width:auto!important;height:auto!important;min-width:80px}
+body.lines142-active #lineChord144 #studioChordDiagram{width:110px!important;margin:0!important}
+body.lines142-active #lineChord144 #studioChordDiagram svg{max-height:120px!important}
+body.lines142-active #lineChord144 #voicingButton{margin:0!important}
+body.lines142-active .beat-align161{display:none!important}
+.beat-align161{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:12px;white-space:nowrap}
+#practiceSection .practice-row{display:flex;flex-wrap:wrap;gap:7px;max-height:155px;overflow:auto;align-content:start}
+#practiceSection .practice-chip{min-width:44px;white-space:nowrap}
+#gsLab161{width:min(680px,90vw);max-height:82vh;overflow:auto;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:18px}
+#gsResults161{max-height:36vh;overflow:auto;display:grid;gap:4px}
+#gsResults161 button{text-align:left;padding:6px 10px}
+#gsLab161 progress{width:100%}
+#gsLab161 .lab-actions161{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}

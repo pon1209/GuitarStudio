@@ -2,7 +2,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const read=p=>fs.readFileSync(p,'utf8');
 const conf=JSON.parse(read('src-tauri/tauri.conf.json'));
-assert.equal(conf.version,'15.3.0');
+assert.equal(conf.version,'16.0.0');
 assert.equal(conf.identifier,'studio.guitar.tauri.spleeter');
 assert.equal(conf.build.frontendDist,'../tauri-shell');
 assert(fs.existsSync('tauri-shell/index.html'));

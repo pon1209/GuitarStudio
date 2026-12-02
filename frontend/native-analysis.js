@@ -5,7 +5,7 @@
  const check=signal=>{if(signal?.aborted)throw new DOMException('Cancelado','AbortError')};
  async function analyze(file,{signal,cache,progress=()=>{}}={}){
   check(signal);
-  const key='native-152|'+[file.name,file.size,file.lastModified].join('|');
+  const key='native-160|'+[file.name,file.size,file.lastModified].join('|');
   const cached=cache?.get(key);if(cached?.hybrid){progress(100,'Análisis recuperado');return cached.hybrid}
   const id=crypto.randomUUID(),url='/native-analysis/'+id;
   const cancel=()=>fetch(url+'/cancel',{method:'POST',headers,keepalive:true}).catch(()=>{});

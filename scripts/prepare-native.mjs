@@ -2,10 +2,11 @@ import {mkdir,cp,rm,copyFile,chmod,readFile,stat,readdir} from 'node:fs/promises
 import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
 const root='native-runtime';
+execFileSync(process.execPath,['tests/fusion160.test.mjs'],{stdio:'inherit'});
 if(process.platform!=='darwin'||process.arch!=='x64')throw Error('Compila el motor en macOS Intel con Node x64');
 await rm(root,{recursive:true,force:true});await mkdir(join(root,'model'),{recursive:true});await mkdir(join(root,'node_modules'),{recursive:true});
 await copyFile(process.execPath,join(root,'node'));await chmod(join(root,'node'),0o755);
-for(const f of ['btc-core.mjs','crema-core.mjs','tempo-core.mjs','practice-core.js','harmony-151.js','harmony-audio-worker.mjs','tabcnn-core.mjs'])await copyFile(join('frontend',f),join(root,f));
+for(const f of ['btc-core.mjs','crema-core.mjs','tempo-core.mjs','practice-core.js','harmony-151.js','fusion-160-core.mjs','harmony-audio-worker.mjs','tabcnn-core.mjs'])await copyFile(join('frontend',f),join(root,f));
 for(const f of ['native-analysis.mjs','native-fusion.mjs'])await copyFile(join('native-src',f),join(root,f));
 for(const f of ['btc_chords.onnx','crema_chords.onnx'])await copyFile(join('frontend/vendor/models',f),join(root,'model',f));
 for(const n of ['onnxruntime-node','onnxruntime-common'])await cp(join('node_modules',n),join(root,'node_modules',n),{recursive:true});
